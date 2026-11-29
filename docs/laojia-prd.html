@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>老家 · 鲁西北五间大瓦房三维复原 · 方案 v0.1</title>
+<style>
+  :root{--ink:#2b2118;--text:#57483a;--muted:#8b7866;--line:#e6dccb;--paper:#fffdf8;--bg:#f5efe4;--brick:#a6452e;--brick2:#c25a3a;--wheat:#bd8a3f;--green:#5d6d4a;--night:#22303f;--radius:18px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:28px}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  a{color:var(--brick);text-decoration:none}a:hover{text-decoration:underline}
+  h1,h2,h3,h4{color:var(--ink);line-height:1.35;margin:0;font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-weight:700}
+  h1{font-size:44px;letter-spacing:1px}
+  h2{font-size:27px;letter-spacing:.5px}
+  h3{font-size:18px;margin-top:28px}
+  h4{font-size:15px;margin-top:20px;font-family:inherit;font-weight:700}
+  p{margin:10px 0}
+  ul,ol{padding-left:22px}li{margin:5px 0}
+  code{padding:2px 6px;border-radius:6px;background:#f1e8d9;color:#8a3f2a;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+  pre{overflow:auto;padding:20px;border-radius:14px;background:#2b2118;color:#f3e9d9;font:12px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace}
+  pre code{padding:0;background:none;color:inherit}
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 22px;background:#fffefb;border:1px solid var(--line);border-radius:13px;overflow:hidden;font-size:12.5px}
+  th{padding:11px 13px;background:#f4ecdd;color:#5c4127;text-align:left;font-weight:700;white-space:nowrap}
+  td{padding:11px 13px;border-top:1px solid #f0e7d7;vertical-align:top}
+  tr:nth-child(even) td{background:#fffcf5}
+  .wrap{max-width:1180px;margin:auto;padding:0 32px}
+  .hero{position:relative;overflow:hidden;padding:72px 0 54px;background:linear-gradient(140deg,#332218 0%,#5c3324 46%,#9a4a30 100%);color:#f0dfcc}
+  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#f4d9b510 1px,transparent 1px),linear-gradient(90deg,#f4d9b510 1px,transparent 1px);background-size:34px 34px}
+  .hero:after{content:"";position:absolute;right:-80px;bottom:-190px;width:560px;height:300px;background:repeating-linear-gradient(102deg,#f0d5ad14 0 2px,transparent 2px 13px),linear-gradient(#f0d5ad0d,#f0d5ad03);clip-path:polygon(0 100%,50% 0,100% 100%);transform:rotate(-4deg)}
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid #f3dcc044;border-radius:999px;background:#ffffff10;color:#ffe9d2;font-size:11px;font-weight:700;letter-spacing:1.6px}
+  .hero h1{color:#fff8ef;margin:18px 0 12px;text-shadow:0 2px 20px #2a140a66}
+  .hero .lead{max-width:840px;font-size:16px;color:#eed9c3;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .meta span{padding:5px 11px;border-radius:8px;background:#ffffff10;border:1px solid #ffffff22;font-size:12px;color:#f6e7d6}
+  .seal{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:8px;background:#a6331f;color:#ffe9d2;font-family:"Kaiti SC","STKaiti",serif;font-size:22px;line-height:1;box-shadow:0 4px 14px #240c0533;vertical-align:middle;margin-right:14px}
+  .layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:34px;padding-top:34px;padding-bottom:70px}
+  .toc{position:sticky;top:24px;align-self:start;padding:18px;background:#fffdf8;border:1px solid var(--line);border-radius:16px;max-height:calc(100vh - 48px);overflow:auto}
+  .toc strong{display:block;color:var(--ink);margin-bottom:8px;font-size:12px;letter-spacing:1px}
+  .toc a{display:block;padding:5px 9px;border-radius:8px;color:#7d6a58;font-size:12px}
+  .toc a:hover{background:#f6edde;color:var(--brick);text-decoration:none}
+  .toc a.sub{padding-left:20px;font-size:11.5px;color:#96836f}
+  .content{min-width:0}
+  .section{padding:30px;margin-bottom:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px #7a4a1610}
+  .section-head{display:flex;gap:14px;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#c25a3a,#8e3a26);color:#fff7ec;font-weight:750}
+  .section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{padding:17px;border:1px solid var(--line);border-radius:13px;background:#fffcf5}
+  .card h3,.card h4{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .tag{display:inline-block;padding:2px 8px;margin:2px 4px 2px 0;border-radius:7px;background:#f7e9dd;color:#96442b;font-size:11px;font-weight:650}
+  .tag.gray{background:#f0ebe2;color:#7a6a58}
+  .tag.green{background:#eaf1e4;color:#4d6238}
+  .tag.amber{background:#fbf0d7;color:#8a5f12}
+  .tag.red{background:#fbe6e0;color:#a33620}
+  .note{padding:14px 16px;margin:16px 0;border-left:4px solid var(--wheat);border-radius:0 11px 11px 0;background:#fbf3e3;color:#715731}
+  .note.warn{border-color:#c25a3a;background:#fbeee8;color:#7c3a24}
+  .note.ok{border-color:#6f8055;background:#f0f4e9;color:#43552f}
+  .note strong{color:#5a3a1e}
+  .flow{display:flex;align-items:stretch;gap:8px;margin:18px 0}
+  .flow div{flex:1;padding:12px 10px;border-radius:11px;background:#f9f1e3;border:1px solid #ecdfc9;text-align:center;color:#6b4b2c;font-size:12px}
+  .flow span{align-self:center;color:#b08e64;font-weight:700}
+  .small{font-size:12px;color:var(--muted)}
+  .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+  .kpi div{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fffcf5}
+  .kpi strong{display:block;color:var(--ink);font-size:21px;font-family:"Songti SC",Georgia,serif}
+  .kpi span{font-size:11.5px;color:var(--muted)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:26px;position:relative}
+  .checklist li:before{content:"✓";position:absolute;left:2px;top:0;color:#6f8055;font-weight:800}
+  .svg-wrap{overflow-x:auto;padding:18px;background:#fffcf5;border:1px solid var(--line);border-radius:14px}
+  .svg-wrap svg{display:block;min-width:620px;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .footer{padding:26px 0 40px;text-align:center;color:#9a8672;font-size:12px}
+  .prio{display:inline-block;min-width:34px;text-align:center;padding:1px 7px;border-radius:6px;font:700 10.5px/1.6 ui-monospace,monospace}
+  .prio.p0{background:#fbe6e0;color:#a33620}
+  .prio.p1{background:#fbf0d7;color:#8a5f12}
+  .prio.p2{background:#f0ebe2;color:#7a6a58}
+  .quote{margin:22px 0;padding:20px 24px;border-radius:14px;background:#f8f0e2;border:1px dashed #dcc9a9;color:#6a4c2c;font-family:"Kaiti SC","STKaiti",serif;font-size:17px;line-height:1.9}
+  .mono{font:12px ui-monospace,SFMono-Regular,Consolas,monospace}
+  @media(min-width:1100px){.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}.toc{display:none}.grid3{grid-template-columns:1fr 1fr}.wrap{padding:0 20px}.hero{padding-top:48px}h1{font-size:35px}}
+  @media(max-width:620px){.section{padding:21px}.grid2,.grid3{grid-template-columns:1fr}.flow{flex-direction:column}.flow span{transform:rotate(90deg);text-align:center}h1{font-size:29px}h2{font-size:23px}.meta span{font-size:11px}table{display:block;overflow-x:auto}}
+  @media print{body{background:white;font-size:11px}.hero{padding:32px 0;background:#5c3324!important;-webkit-print-color-adjust:exact}.layout{display:block;padding:0}.toc{display:none}.section{box-shadow:none;padding:22px;margin:18px 0}.card,table,pre,.svg-wrap{break-inside:avoid}.wrap{max-width:none;padding:0 20px}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">PROJECT PROPOSAL · THREE.JS</span>
+    <h1><span class="seal">老家</span>鲁西北五间大瓦房 · 三维复原</h1>
+    <p class="lead">用参数化的方式，把山东德州一座 1980—90 年代的农家院落重新搭起来：南北 19 米（据 11-27 批注加长 1 米）、东西 18 米的院子，北面五间正房（约 18 米长、5.0 米深，屋内分三间），西墙开门朝西，进门迎门墙（南屋西墙，一墙两用）挡视线，墙前 1 米花池；西屋、东屋（内部一整间、无隔墙，吊电灯；东屋作厨房，砖地面、贴东墙一道横向灶头，配大锅箅子、柴火堆与煤气灶）距正房 2.8 米，南屋、浴室、茅房各就各位，南屋东侧隔墙上的宽门洞通往浴室前的夹道；一棵梧桐从南屋屋顶穿出来（正房—西屋缝隙西头那棵已按批注去掉）。先用程序化材质保证今天就能看、能走、能切换晨昏；等你拍回实地照片，再按槽位替换成真实的砖、瓦、门扇与地面。</p>
+    <div class="meta">
+      <span>文档 v1.2 · 按平面批注修订</span>
+      <span>2026-11-27</span>
+      <span>技术：Next.js + React Three Fiber</span>
+      <span>状态：M1 骨架已搭（旧默认布局），待按本版返工</span>
+      <span>范围：方案 / 建模 / 材质 / 发布</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="toc">
+    <strong>目录</strong>
+    <a href="#summary">0. 结论摘要</a>
+    <a href="#why">1. 缘起与定位</a>
+    <a href="#goals">2. 目标与非目标</a>
+    <a href="#site">3. 场地与建筑设定</a>
+    <a href="#siteplan" class="sub">3.2 院落平面</a>
+    <a href="#elevation" class="sub">3.3 正立面</a>
+    <a href="#inventory" class="sub">3.4 场景清单</a>
+    <a href="#experience">4. 体验设计</a>
+    <a href="#tech">5. 技术方案</a>
+    <a href="#model" class="sub">5.3 参数化建模</a>
+    <a href="#material" class="sub">5.4 材质管线</a>
+    <a href="#perf" class="sub">5.5 性能预算</a>
+    <a href="#capture">6. 材质采集指南</a>
+    <a href="#slots" class="sub">6.2 材质槽位清单</a>
+    <a href="#milestones">7. 里程碑与排期</a>
+    <a href="#acceptance">8. 验收标准</a>
+    <a href="#risks">9. 风险与对策</a>
+    <a href="#questions">10. 需要你确认</a>
+    <a href="#appendix">附录：尺寸速查 / 目录 / manifest</a>
+  </aside>
+
+  <main class="content">
+
+    <section class="section" id="summary">
+      <div class="section-head"><div class="num">0</div><div><h2>结论摘要</h2><p>先参数化搭院子，再用真实照片换材质</p></div></div>
+      <div class="note ok"><strong>方案一句话：</strong>用 Next.js 承载页面、React Three Fiber 搭三维场景；所有尺寸集中在 <code>lib/dimensions.ts</code>，房屋与院落全部由代码参数生成，不依赖外部模型文件；材质先由 Canvas 程序化生成（砖、瓦、木、水泥、土地），等你提供照片后通过 <code>public/textures/manifest.json</code> 一键替换，不必改模型代码。</div>
+      <div class="grid3">
+        <div class="card"><span class="tag green">已确认</span><h3>五间正房为骨架</h3><p>北面五间通长 18 m、进深 5.0 m，每间 3.6 m；屋内分三间——西两开间通为一间、中间一间、东两开间通为一间；立面自西向东为<strong>窗—门—窗—门—窗</strong>，共三窗两门。</p></div>
+        <div class="card"><span class="tag green">已确认</span><h3>18 × 19 m 的院子</h3><p>上北下南：大门开在西墙、朝西；进门迎门墙挡视线；西屋贴西墙，东屋（整间、无隔断）、浴室、茅房靠东墙，南屋在南。</p></div>
+        <div class="card"><span class="tag green">已定</span><h3>材质后置</h3><p>12 个材质槽位先占位；照片到位后只换贴图，不动几何，保证还原度逐步提高。</p></div>
+      </div>
+      <div class="kpi">
+        <div><strong>5</strong><span>正房开间</span></div>
+        <div><strong>18 m</strong><span>正房面宽（5×3.6）</span></div>
+        <div><strong>18×19 m</strong><span>院落尺度（已确认）</span></div>
+        <div><strong>12</strong><span>可替换材质槽位</span></div>
+      </div>
+      <p class="small">本文档定义目标、尺寸假设、技术路径与材质采集方法。院落尺度与正房面宽已按你画的布局图确认；正房高度、各配房进深等仍为按草图比例估算的起稿值，实测后统一改参数即可。</p>
+    </section>
+
+    <section class="section" id="why">
+      <div class="section-head"><div class="num">1</div><div><h2>缘起与定位</h2><p>不是建筑漫游，是一座可以回去看看的院子</p></div></div>
+      <p>80 后对农村老家的记忆，往往不是某一栋“建筑”，而是一整套空间经验：推开吱呀作响的大门，正对一面迎门墙；绕过墙是晒得发白的院子；正房五间，三扇窗户、两个门口，屋里条几上摆着中堂；屋檐下挂着玉米和辣椒；夏天在檐下摆一张小桌吃饭。</p>
+      <p>所以这个项目的定位不是“房地产级建筑可视化”，而是一个<strong>有温度的私人纪念馆</strong>：比例要对、构件要认得出来、光线要像记忆里的傍晚；细节不必逐毫米精确，但每一样东西都得能叫出名字。</p>
+      <div class="quote">“等哪天想家了，打开网页，从大门口走进去，在檐下站一会儿。”</div>
+      <div class="grid2">
+        <div class="card"><h4>给谁看</h4><p>自己、家人、同村发小。默认私有，确认后再决定是否公开分享；公开时隐去门牌与村名。</p></div>
+        <div class="card"><h4>用什么看</h4><p>桌面浏览器为主，手机浏览器可用；不上 VR。多人同游为轻量附加（见 4.4 联机同游），不为主流程牺牲加载速度与还原度。</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="goals">
+      <div class="section-head"><div class="num">2</div><div><h2>目标与非目标</h2><p>先把“像”做出来，再谈“炫”</p></div></div>
+      <h3>2.1 目标</h3>
+      <ul class="checklist">
+        <li><strong>像：</strong>五间瓦房的开间、门窗位置、屋面坡度、台基高度与院子尺度正确，一眼能认出“就是这种房”。</li>
+        <li><strong>进得去：</strong>从西侧胡同走到大门，进门绕过迎门墙进院，能走到檐下、台阶前，四个关键机位一键切换；2026-11-28 起还能切到第一人称，自己从胡同一直走进正房室内（门洞、台阶与碰撞都通）。</li>
+        <li><strong>有光：</strong>清晨、晌午、黄昏、夜晚四套光照，黄昏与夜晚的窗户透出暖光。</li>
+        <li><strong>可换皮：</strong>真实照片按槽位替换材质，几何不动；换完能明显看出“这就是我家”。</li>
+        <li><strong>能分享：</strong>部署到 Vercel，手机打开不卡；可生成二维码发给家人。</li>
+      </ul>
+      <h3>2.2 非目标（本期不做）</h3>
+      <div class="grid2">
+        <div class="card"><h4>室内分批做，不做全屋精模</h4><p>2026-11-28 起先做正房室内：三间通刷白灰墙、加白吊顶，西侧堂屋按手绘平面摆基础体块家具（大衣橱、沙发茶几、八仙桌与椅子、双人床、电视柜、立式风扇），东侧堂屋按「东堂屋」平面与实拍摆会客三件套 + 玻璃茶几、婚床（被垛与靠在被垛上的婚纱照）、大衣橱、娃娃海报与吊顶纸拉花、衣帽架、红旗毯与门旁脸盆架。细节与中间堂屋后续按批注逐轮补，不做一次性全屋精模。</p></div>
+        <div class="card"><h4>不做真实地形与村庄</h4><p>院外不布置树木与邻家房屋（据 11-28 批注「去掉小院周围的树和房子」，只保留西北角那棵柳树），以土地与雾化远景交代环境，不做 GIS 地形或整村复刻。</p></div>
+        <div class="card"><h4>不做账号与后台</h4><p>无数据库、无登录。材质通过静态清单替换，避免为了“管理”增加运维负担。</p></div>
+        <div class="card"><h4>不做写实渲染竞赛</h4><p>不用路径追踪、不做 4K 贴图。目标是在中端手机上 30fps 以上流畅。</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="site">
+      <div class="section-head"><div class="num">3</div><div><h2>场地与建筑设定</h2><p>东西 18 × 南北 19 m · 上北下南 · 大门朝西 · 五间硬山瓦房</p></div></div>
+      <p>按你提供的布局图（上北下南、左西右东）：院子东西 18 米、南北 19 米（南北比原定 18 米加长 1 米，加长部分全放在正房与配房之间，据 11-27 批注）；北面一整排五间正房，约 18 米长、5.0 米深，屋内分三间（西两开间一间、中间一间、东两开间一间），立面自西向东是<strong>窗—门—窗—门—窗</strong>；西墙开大门、朝西；进门正对一道南北向的<strong>迎门墙</strong>（与南屋西墙是同一道墙，一墙两用），需转向北侧过道才能进院；<strong>西屋</strong>贴西墙；东侧自北向南依次是<strong>东屋</strong>（内部一整间、无隔墙，屋内吊一只电灯；北半作厨房，砖地面、横向灶头、柴火堆与煤气灶）、<strong>浴室</strong>，东南角是<strong>茅房</strong>；南面中部是<strong>南屋</strong>，南屋东北角与浴室西墙之间有一道隔墙、偏西（贴南屋）开宽门洞（不装门扇），浴室与茅房前的小<strong>夹道</strong>由此进出；另有<strong>一棵梧桐</strong>，长在南屋屋内、树冠穿出屋面（正房—西屋缝隙西头那棵已按批注去掉）。以下尺寸中，院落与正房面宽/进深为已确认值，其余为按草图比例估算的起稿值。</p>
+
+      <h3 id="siteplan">3.2 院落平面（东西 18 m × 南北 19 m，上北下南）</h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 800 896" role="img" aria-label="院落平面示意图：东西18米、南北19米，上北下南，大门朝西">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#c9a97a" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <!-- 18(EW) x 19(NS) plot, 35.56 px/m, origin (80,120)；11-27 批注：南北加长 1 m（+35.6 px），加在正房与配房之间 -->
+          <rect x="80" y="120" width="640" height="675.6" fill="#fbf5e8"/>
+          <!-- 围墙：西 / 东 / 南（北侧为五间房背墙） -->
+          <rect x="69" y="120" width="11" height="675.6" fill="#7c5a37"/>
+          <rect x="720" y="120" width="11" height="675.6" fill="#7c5a37"/>
+          <rect x="69" y="795.6" width="662" height="11" fill="#7c5a37"/>
+          <!-- 西墙大门洞口（朝西）：外墙开 2.4 宽洞口，退进 0.31 的内嵌墙再开 1.8 宽门洞（这截墙 0.55 厚内嵌）；两块洞口画在西屋房间填充之后，见下方 -->
+          <!-- 五间正房 18 x 5.0，内部三间 -->
+          <rect x="80" y="120" width="640" height="178" fill="#f6ead7" stroke="#8a6641" stroke-width="2.5"/>
+          <line x1="208" y1="120" x2="208" y2="298" stroke="#cbb08b" stroke-width="1.3"/>
+          <line x1="592" y1="120" x2="592" y2="298" stroke="#cbb08b" stroke-width="1.3"/>
+          <line x1="336" y1="120" x2="336" y2="298" stroke="#8a6641" stroke-width="2.2"/>
+          <line x1="464" y1="120" x2="464" y2="298" stroke="#8a6641" stroke-width="2.2"/>
+          <text x="208" y="214" font-size="10.5" fill="#8b7866" text-anchor="middle">西两开间 · 一间</text>
+          <text x="400" y="214" font-size="10.5" fill="#8b7866" text-anchor="middle">中间一间</text>
+          <text x="592" y="214" font-size="10.5" fill="#8b7866" text-anchor="middle">东两开间 · 一间</text>
+          <!-- 立面开洞：窗门门窗窗（自西向东） -->
+          <g>
+            <rect x="132" y="282" width="52" height="16" fill="#e9a06a" stroke="#a65f2e" stroke-width="1.5"/>
+            <rect x="252" y="282" width="40" height="16" fill="#7ba37b" stroke="#41663f" stroke-width="1.5"/>
+            <rect x="374" y="282" width="52" height="16" fill="#e9a06a" stroke="#a65f2e" stroke-width="1.5"/>
+            <rect x="508" y="282" width="40" height="16" fill="#7ba37b" stroke="#41663f" stroke-width="1.5"/>
+            <rect x="616" y="282" width="52" height="16" fill="#e9a06a" stroke="#a65f2e" stroke-width="1.5"/>
+          </g>
+          <!-- 石基（贴墙，无月台）+ 两处门口台阶 -->
+          <rect x="74" y="298" width="652" height="14" fill="#efe4d1" stroke="#b99a70" stroke-width="1.5"/>
+          <rect x="250" y="312" width="44" height="10" fill="#d9cbb5" stroke="#b99a70"/>
+          <rect x="506" y="312" width="44" height="10" fill="#d9cbb5" stroke="#b99a70"/>
+          <!-- 以下整体下移 35.6 px（南北加长的 1 m 在正房与配房之间） -->
+          <g transform="translate(0 35.6)">
+          <!-- 西屋（距正房南墙 2.8 m，南端接大门） -->
+          <rect x="80" y="362" width="142" height="398" fill="#f6ead7" stroke="#8a6641" stroke-width="2.5"/>
+          <!-- 东屋（整间、内部无隔墙，距正房南墙 2.8 m；屋内吊电灯） -->
+          <rect x="592" y="362" width="128" height="238" fill="#f6ead7" stroke="#8a6641" stroke-width="2.5"/>
+          <!-- 浴室（较小，门朝西） -->
+          <rect x="592" y="600" width="128" height="78" fill="#eef0ee" stroke="#8a6641" stroke-width="2.5"/>
+          <rect x="583" y="625" width="9" height="28" fill="#7ba37b" stroke="#41663f" stroke-width="1.2"/>
+          <!-- 茅房（东南角） -->
+          <rect x="592" y="710" width="128" height="50" fill="#efe4d1" stroke="#8a6641" stroke-width="2.5"/>
+          <line x1="656" y1="724" x2="656" y2="760" stroke="#cbb08b" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <!-- 浴室与茅房之间的东西向走道，西口通南屋东侧夹道 -->
+          <rect x="592" y="678" width="128" height="32" fill="url(#hatch)" opacity=".6"/>
+          <!-- 南屋 -->
+          <rect x="340" y="600" width="142" height="160" fill="#f6ead7" stroke="#8a6641" stroke-width="2.5"/>
+          <!-- 南屋与浴室之间的隔墙：偏西（贴南屋）开 1.15 m 宽门洞（无门扇），夹道口与北墙通风洞之间约 0.35 m 砖垛 -->
+          <rect x="482" y="600" width="10" height="11" fill="#7c5a37"/>
+          <rect x="531" y="600" width="61" height="11" fill="#7c5a37"/>
+          <rect x="492" y="600" width="39" height="11" fill="#7ba37b" stroke="#41663f" stroke-width="1.2"/>
+          <text x="545" y="704" font-size="9.5" fill="#8b7866" text-anchor="middle">夹道</text>
+          <!-- 梧桐：南屋屋内一棵，树冠穿出屋面 -->
+          <circle cx="376" cy="650" r="13" fill="#9cbb7d" stroke="#6f8a4e" stroke-width="1"/>
+          <circle cx="376" cy="650" r="2.6" fill="#6b4b2c"/>
+          <text x="376" y="622" font-size="9" fill="#6f8a4e" text-anchor="middle">梧桐 · 穿出屋顶</text>
+          <!-- 石榴树 ×2：正房东/西窗下各一棵（东侧据 11-28 批注；西侧据 11-28 批注「北屋和西屋之间的空隙有个石榴树」），约 2 m，顶梢到窗中 -->
+          <circle cx="614" cy="305" r="9" fill="#c98b6b" stroke="#a3342a" stroke-width="1"/>
+          <circle cx="614" cy="305" r="2" fill="#6b4b2c"/>
+          <text x="614" y="295" font-size="9" fill="#a3342a" text-anchor="middle">石榴</text>
+          <circle cx="186" cy="310" r="9" fill="#c98b6b" stroke="#a3342a" stroke-width="1"/>
+          <circle cx="186" cy="310" r="2" fill="#6b4b2c"/>
+          <text x="186" y="294" font-size="9" fill="#a3342a" text-anchor="middle">石榴</text>
+          <!-- 北屋—西屋空隙西南角：塑料布盖着的煤堆（据 11-28 批注「之前的煤炭，往西南角放置」） -->
+          <ellipse cx="124" cy="349" rx="32" ry="18" fill="#9ba199" stroke="#6f746e" stroke-width="1"/>
+          <text x="124" y="326" font-size="9" fill="#6f746e" text-anchor="middle">煤堆</text>
+          <!-- 迎门墙＝南屋西墙：同一道墙，一墙两用 -->
+          <rect x="334" y="600" width="12" height="160" fill="#a6452e"/>
+          <!-- 花池：迎门墙前方 1 m 种花草 -->
+          <rect x="298" y="604" width="36" height="152" fill="#dfe9d3" stroke="#8fa86f" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <g fill="#7ba37b">
+            <circle cx="306" cy="616" r="3"/><circle cx="318" cy="626" r="3"/><circle cx="308" cy="638" r="3"/>
+            <circle cx="320" cy="650" r="3"/><circle cx="306" cy="662" r="3"/><circle cx="318" cy="674" r="3"/>
+            <circle cx="308" cy="686" r="3"/><circle cx="320" cy="698" r="3"/><circle cx="306" cy="710" r="3"/>
+            <circle cx="318" cy="722" r="3"/><circle cx="308" cy="734" r="3"/><circle cx="320" cy="744" r="3"/>
+            <circle cx="326" cy="620" r="2.4"/><circle cx="326" cy="656" r="2.4"/><circle cx="326" cy="692" r="2.4"/><circle cx="326" cy="728" r="2.4"/>
+          </g>
+          <!-- 西屋南端一间即大门：与西屋一体、屋面连续，内侧全开直通院子；大门间与西屋之间砖砌隔墙，与南屋北墙对齐、砌到屋面成山尖凸起（据 11-27 批注） -->
+          <rect x="80" y="600" width="142" height="8.5" fill="#7c5a37"/>
+          <rect x="219" y="600" width="5" height="160" fill="#f6ead7"/>
+          <!-- 大门洞口（朝西，画在房间填充之上）：外墙层开 3.0 宽 × 高 2.45 m 的洞口，退进 0.31 的内嵌层再开 1.8 宽门洞（顶留 0.35 贴横批），总厚 0.55 m；两侧内嵌竖面贴春联；2.45–2.65 为水泥横条（比外墙洞口两端各多出 0.15 m、总长 3.3 m，据 11-27 批注「稍微出来一点，按照蓝色框」） -->
+          <rect x="69" y="627.7" width="11.1" height="106.7" fill="#7ba37b" stroke="#a6452e" stroke-width="1.5"/>
+          <rect x="80.1" y="649.1" width="8.5" height="64" fill="#7ba37b" stroke="#a6452e" stroke-width="1.5"/>
+          </g>
+          <!-- 西屋、东屋距正房南墙 2.8 m 的缝隙（11-27 批注：原 1.8 m 加 1 m） -->
+          <line x1="236" y1="316" x2="236" y2="393.6" stroke="#a6452e" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="580" y1="316" x2="580" y2="393.6" stroke="#a6452e" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="400" y="360" font-size="11" fill="#a6452e" text-anchor="middle">西屋/东屋距正房 2.8 m（净过道约 2.5 m）</text>
+          <!-- 标注：正房 -->
+          <text x="400" y="110" font-size="14" fill="#5c4127" font-weight="700" text-anchor="middle">五间正房 · 18.0 × 5.0 m（5 开间 × 3.6 m）</text>
+          <g transform="translate(0 35.6)">
+          <!-- 标注：西屋 / 南屋 / 东屋 -->
+          <text x="151" y="470" font-size="13" fill="#6b4b2c" text-anchor="middle">西屋</text>
+          <text x="151" y="490" font-size="10" fill="#8b7866" text-anchor="middle">南端一间即大门·同一屋面</text>
+          <text x="151" y="676" font-size="12" fill="#a6452e" text-anchor="middle">大门</text>
+          <text x="151" y="694" font-size="10" fill="#8b7866" text-anchor="middle">西屋南端一间</text>
+          <text x="404" y="684" font-size="13" fill="#6b4b2c" text-anchor="middle">南屋</text>
+          <text x="656" y="392" font-size="13" fill="#6b4b2c" text-anchor="middle">东屋</text>
+          <line x1="656" y1="402" x2="656" y2="414" stroke="#5c4127" stroke-width="1.4"/>
+          <circle cx="656" cy="418" r="4" fill="#e9c46a" stroke="#8a6641" stroke-width="1.2"/>
+          <text x="656" y="444" font-size="10" fill="#8b7866" text-anchor="middle">整间·无隔墙</text>
+          <text x="656" y="458" font-size="10" fill="#8b7866" text-anchor="middle">吊电灯</text>
+          <text x="656" y="645" font-size="12" fill="#6b4b2c" text-anchor="middle">浴室</text>
+          <text x="573" y="643" font-size="10" fill="#41663f" text-anchor="end">门</text>
+          <text x="656" y="694" font-size="9" fill="#6b4b2c" text-anchor="middle">走道</text>
+          <text x="584" y="742" font-size="10" fill="#6b4b2c" text-anchor="end">茅房</text>
+          <line x1="587" y1="738" x2="597" y2="734" stroke="#8b7866" stroke-width="0.8"/>
+          <text x="620" y="748" font-size="10" fill="#6b4b2c" text-anchor="middle">女厕</text>
+          <text x="690" y="748" font-size="10" fill="#6b4b2c" text-anchor="middle">男厕</text>
+          <!-- 标注：大门 / 迎门墙 / 花池 -->
+          <text x="40" y="716" font-size="12" fill="#a6452e" text-anchor="middle" transform="rotate(-90 40 716)">大门 · 朝西</text>
+          <text x="356" y="568" font-size="11" fill="#a6452e">迎门墙＝南屋西墙 · 一墙两用</text>
+          <line x1="356" y1="574" x2="348" y2="598" stroke="#a6452e" stroke-width="1"/>
+          <text x="316" y="588" font-size="11" fill="#6f8a4e" text-anchor="middle">花池</text>
+          <line x1="316" y1="594" x2="316" y2="604" stroke="#6f8a4e" stroke-width="1"/>
+          </g>
+          <!-- 尺寸线 -->
+          <line x1="80" y1="847.6" x2="720" y2="847.6" stroke="#a6452e" stroke-width="1.5"/>
+          <line x1="80" y1="841.6" x2="80" y2="853.6" stroke="#a6452e"/>
+          <line x1="720" y1="841.6" x2="720" y2="853.6" stroke="#a6452e"/>
+          <text x="400" y="869.6" font-size="13" fill="#a6452e" text-anchor="middle">18.0 m</text>
+          <line x1="762" y1="120" x2="762" y2="795.6" stroke="#a6452e" stroke-width="1.5"/>
+          <line x1="756" y1="120" x2="768" y2="120" stroke="#a6452e"/>
+          <line x1="756" y1="795.6" x2="768" y2="795.6" stroke="#a6452e"/>
+          <text x="774" y="457.8" font-size="13" fill="#a6452e" text-anchor="middle" transform="rotate(90 774 457.8)">19.0 m</text>
+          <!-- 方位 -->
+          <text x="80" y="104" font-size="12" fill="#8b7866">北 ↑</text>
+          <text x="30" y="457.8" font-size="12" fill="#8b7866" transform="rotate(-90 30 457.8)" text-anchor="middle">西</text>
+          <text x="770" y="457.8" font-size="12" fill="#8b7866" transform="rotate(90 770 457.8)" text-anchor="middle">东</text>
+          <text x="80" y="888" font-size="12" fill="#8b7866">南（临西胡同的大门在左墙）</text>
+        </svg>
+        <div class="legend"><span><i style="background:#a6452e"></i>大门 / 迎门墙</span><span><i style="background:#7c5a37"></i>院墙</span><span><i style="background:#f6ead7;border:1px solid #8a6641"></i>房屋</span><span><i style="background:#e9a06a;border:1px solid #a65f2e"></i>窗</span><span><i style="background:#7ba37b;border:1px solid #41663f"></i>门口</span><span><i style="background:url(#hatch)"></i>走道砖铺（浴室—茅房）</span><span><i style="background:#dfe9d3;border:1px solid #8fa86f"></i>花池</span><span><i style="background:#9cbb7d;border:1px solid #6f8a4e;border-radius:50%"></i>梧桐</span><span><i style="background:#c98b6b;border:1px solid #a3342a;border-radius:50%"></i>石榴</span></div>
+        <p class="small" style="margin:10px 0 0">平面按你的草图与批注重绘：院落 18×19 m（南北 19 m，多出的 1 m 在正房与配房之间的过道）、正房 18×5.0 m（屋内三间）、西屋与东屋距正房南墙 2.8 m、迎门墙与南屋西墙为同一道墙（一墙两用，不再向北出头），墙前 1 m 花池；大门按批注成为西屋最南一间（南北长度与南屋同为 4.5 m），西墙开门、院内一侧全开直通院子，西屋与大门是同一栋、同一屋面，但大门间与西屋之间有一道砖砌隔墙，位置与南屋北墙对齐（z=4.5，据 11-27 批注「南屋的北墙对齐，西屋和大门门洞之前有一道墙」）。东侧排布：东屋 6.7（与西屋等长）+ 浴室 2.2 + 走道 0.9 + 茅房 1.4（合计 4.5，与南屋同长），连同 2.8 m 缝隙刚好排满 14.0 m；南屋东北角至浴室西墙之间另有一道隔墙（偏西贴南屋开 1.15 m 宽门洞、无门扇，夹道口距通风洞约 0.35 m 砖垛），浴室、走道与茅房先经夹道再进入；南屋屋内有一棵梧桐（树冠穿出屋面；正房—西屋缝隙西头那棵已按批注去掉）；配房进深为起稿值，实测后修正。</p>
+      </div>
+
+      <h3 id="elevation">3.3 正房南立面（18.00 m 面宽，三窗两门）</h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 700 370" role="img" aria-label="正房立面示意图">
+          <!-- ground -->
+          <line x1="52" y1="300" x2="648" y2="300" stroke="#c9b28c" stroke-width="2"/>
+          <!-- platform -->
+          <rect x="82" y="286" width="536" height="14" fill="#e8dcc8" stroke="#b99a70"/>
+          <!-- walls -->
+          <rect x="100" y="208" width="495" height="78" fill="#f0e2cd" stroke="#8a6641" stroke-width="2"/>
+          <!-- gable triangle -->
+          <polygon points="100,208 595,208 347.5,147" fill="#f0e2cd" stroke="#8a6641" stroke-width="2"/>
+          <!-- roof -->
+          <polygon points="82,209 613,209 347.5,141" fill="#a6452e" stroke="#7c3322" stroke-width="2"/>
+          <g stroke="#8f3927" stroke-width="1.2" opacity=".7">
+            <line x1="129" y1="201" x2="342" y2="148"/><line x1="183" y1="197" x2="344" y2="150"/>
+            <line x1="237" y1="193" x2="346" y2="152"/><line x1="291" y1="189" x2="347" y2="155"/>
+            <line x1="400" y1="189" x2="348" y2="155"/><line x1="454" y1="193" x2="350" y2="152"/>
+            <line x1="508" y1="197" x2="352" y2="150"/><line x1="562" y1="201" x2="354" y2="148"/>
+          </g>
+          <!-- ridge -->
+          <line x1="347.5" y1="141" x2="347.5" y2="147" stroke="#7c3322" stroke-width="4"/>
+          <!-- doors: 2nd & 4th bay (自西向东数) -->
+          <g>
+            <rect x="233.5" y="231" width="30" height="55" fill="#8d4a2f" stroke="#5e2f1c" stroke-width="2"/>
+            <line x1="248.5" y1="231" x2="248.5" y2="286" stroke="#5e2f1c" stroke-width="1.5"/>
+            <circle cx="244" cy="262" r="2" fill="#d9b36a"/><circle cx="253" cy="262" r="2" fill="#d9b36a"/>
+            <rect x="431.5" y="231" width="30" height="55" fill="#8d4a2f" stroke="#5e2f1c" stroke-width="2"/>
+            <line x1="446.5" y1="231" x2="446.5" y2="286" stroke="#5e2f1c" stroke-width="1.5"/>
+            <circle cx="442" cy="262" r="2" fill="#d9b36a"/><circle cx="451" cy="262" r="2" fill="#d9b36a"/>
+          </g>
+          <!-- windows: 1st, 3rd, 5th bay -->
+          <g fill="#bcd0d4" stroke="#6d4a2c" stroke-width="2">
+            <rect x="140" y="219" width="41" height="45"/><rect x="327" y="219" width="41" height="45"/>
+            <rect x="514" y="219" width="41" height="45"/>
+          </g>
+          <g stroke="#6d4a2c" stroke-width="1.2">
+            <line x1="160.5" y1="219" x2="160.5" y2="264"/><line x1="140" y1="234" x2="181" y2="234"/><line x1="140" y1="249" x2="181" y2="249"/>
+            <line x1="347.5" y1="219" x2="347.5" y2="264"/><line x1="327" y1="234" x2="368" y2="234"/><line x1="327" y1="249" x2="368" y2="249"/>
+            <line x1="534.5" y1="219" x2="534.5" y2="264"/><line x1="514" y1="234" x2="555" y2="234"/><line x1="514" y1="249" x2="555" y2="249"/>
+          </g>
+          <!-- 开间分隔（浅线，便于对照 5×3.6） -->
+          <g stroke="#d8c3a2" stroke-width="1" stroke-dasharray="4 5">
+            <line x1="199" y1="212" x2="199" y2="286"/><line x1="298" y1="212" x2="298" y2="286"/>
+            <line x1="397" y1="212" x2="397" y2="286"/><line x1="496" y1="212" x2="496" y2="286"/>
+          </g>
+          <!-- steps at each door -->
+          <rect x="229" y="286" width="39" height="7" fill="#d9cbb5" stroke="#b99a70"/>
+          <rect x="223" y="293" width="51" height="7" fill="#d9cbb5" stroke="#b99a70"/>
+          <rect x="427" y="286" width="39" height="7" fill="#d9cbb5" stroke="#b99a70"/>
+          <rect x="421" y="293" width="51" height="7" fill="#d9cbb5" stroke="#b99a70"/>
+          <!-- dims -->
+          <line x1="100" y1="326" x2="595" y2="326" stroke="#a6452e" stroke-width="1.3"/>
+          <line x1="100" y1="320" x2="100" y2="332" stroke="#a6452e"/><line x1="595" y1="320" x2="595" y2="332" stroke="#a6452e"/>
+          <text x="347" y="346" font-size="12" fill="#a6452e" text-anchor="middle">18.00 m（5 × 3.60 m）</text>
+          <line x1="628" y1="208" x2="628" y2="300" stroke="#a6452e" stroke-width="1.3"/>
+          <text x="644" y="258" font-size="11" fill="#a6452e" transform="rotate(90 644 258)" text-anchor="middle">檐高 3.35 m（待实测）</text>
+          <line x1="74" y1="141" x2="74" y2="300" stroke="#a6452e" stroke-width="1.3"/>
+          <text x="60" y="224" font-size="11" fill="#a6452e" transform="rotate(90 60 224)" text-anchor="middle">脊高 5.40 m（待实测）</text>
+          <text x="352" y="128" font-size="11" fill="#8b7866">三窗两门 · 屋面坡度约 30° · 出檐 0.60 m</text>
+          <text x="82" y="314" font-size="11" fill="#8b7866">台基 0.25 m · 正面无月台 · 窗台 1.2 m</text>
+        </svg>
+      </div>
+
+      <h3>3.1 关键尺寸</h3>
+      <p class="small" style="margin-top:0"><span class="tag green">已确认</span> 为布局图给出的实际值；<span class="tag amber">估算</span> 为按草图比例或常见做法推出的起稿值，等你实测修正。</p>
+      <table>
+        <thead><tr><th>部位</th><th>尺寸</th><th>来源 / 可调项</th></tr></thead>
+        <tbody>
+          <tr><td>院落</td><td>18 × 19 m</td><td><span class="tag green">已确认</span> 东西 18 m、南北 19 m；南北为 11-27 批注在原 18 m 上加长 1 m，加长部分全在正房与配房之间的过道，南侧不动</td></tr>
+          <tr><td>正房面宽</td><td>18.00 m</td><td><span class="tag green">已确认</span> 5 开间 × 3.60 m，几乎占满院宽</td></tr>
+          <tr><td>正房进深</td><td>5.00 m</td><td><span class="tag green">已确认</span> 含前后墙；后墙即院墙北界</td></tr>
+          <tr><td>正房内部</td><td>三间</td><td><span class="tag green">已确认</span> 西、东各两开间通为一间，中间一间；中间一间只有南窗，入口待确认；两道隔墙留 0.9 m 门洞，<strong>门洞离前墙内皮 0.8 m</strong>（11-28 首轮据批注「个房之间的门洞位置不对，往北挪动一米」整体北移 1 m；同日再据批注「北屋内部的门洞，往南移动20cm」南移 0.2 m，现与前墙之间留 0.8 m 砖墙，洞口南边紧邻风扇；门洞位置由 <code>INTERIOR_DOOR</code> 统一控制，砖隔墙、白灰皮和漫游碰撞同步），隔墙止于前墙内皮、不出外墙面（据 11-27 批注「去掉北屋前边的柱子（现实没有柱子，墙是平的）」）；<strong>隔墙顶随屋面起山尖</strong>：从檐口 3.35 m 顺瓦坡砌到瓦底（脊处约 5.30 m），不留平顶（据 11-27 批注「北屋内部的砖墙，应该是尖的（向上顶到屋顶）而不是像现在这样是平的」）</td></tr>
+          <tr><td>正房立面</td><td>窗—门—窗—门—窗</td><td><span class="tag green">已确认</span> 第 1/3/5 间开窗，第 2/4 间开门（两个门口通向哪里待确认）；<strong>西、东两间的窗各向中间偏 0.4 m</strong>（据 11-28 批注「北屋西堂屋的窗户，向右移动40cm」「北屋东堂屋的窗户，向左移动40cm」：西窗由开间中心 −7.20 移到 −6.80、东窗由 +7.20 移到 +6.80，中间窗仍居中；两窗与相邻门之间的砖垛随之一窄一宽，代码里由 <code>FRONT_WINDOW_SHIFT</code> 统一控制，墙面白灰皮同步偏）</td></tr>
+          <tr><td>门窗尺寸 / 样式</td><td>窗 1.46 × 1.5 m（台高 1.2 m）；门 1.12 × 2.45 m（上三格亮子 + 下一对门）</td><td><span class="tag green">已确认</span> 据 11-27 正面实拍：两樘墨绿钢门，<strong>上部固定亮子通宽分三格、下面一对门</strong>（下段实心裙板 + 上段深色玻璃防盗格栅，含竖栅与斜撑；据 11-27 批注「上方三个格，下面一对门」），西屋朝院门同款（1.0 × 2.0 m）；门顶灰白铁皮雨棚；三扇青蓝框钢窗，窗格为四框八扇（中对开、上下两排），台口与砖面齐平、不挑出，窗顶同样有铁皮雨棚；尺寸为<span class="tag amber">估算</span>。<strong>门顶与窗顶同高</strong>：均为 2.7 m（台基 0.25 + 门高 2.45 = 窗台 1.2 + 窗高 1.5），门窗雨棚落在同一条水平线（据 11-27 批注「门窗高度一致」，门高原 2.0）；<strong>烟囱洞</strong>：两樘门东侧的砖垛上各有一个圆形烟囱洞（东门旁据 11-27 实拍批注「有个烟囱洞」，西门旁据 11-27 批注「这里还有一个烟囱」）：均在雨棚线上方约 3.08 m、距门洞边 0.34 m，洞口约 ø0.15 m、一圈浅色抹灰；<strong>正面是一道平墙</strong>：窗、门与四周砖墙同一平面，砖垛不出墙皮、立面没有壁柱（据 11-27 批注「去掉北屋前边的柱子（现实没有柱子，墙是平的）」）</td></tr>
+          <tr><td>正房后窗</td><td>两扇，约 0.72 × 0.6 m（台高约 2.35 m，窗顶约 2.95 m）</td><td><span class="tag green">已确认</span> 北屋北侧有<strong>两个小后窗</strong>，东西两大间各一、中间堂屋不开后窗，后墙其余为通长砖墙（据北面实拍）；深色木框小窗 + 石窗台 + 水泥过梁；窗台两次上移各 30 cm（原 1.75 → 2.05 → 2.35 m，据 11-27 批注「北屋背面的窗户，向上移动30cm」「北门北墙的窗户，往上移动30cm」），窗尺寸为<span class="tag amber">估算</span>；<strong>横向位置 11-28 再改</strong>：西窗由西间居中（−5.40）东移到八仙桌正上方（桌心 −3.25），东窗按同等比例镜像到 +3.25（两窗各向中间堂屋偏 2.15 m），由 <code>BACK_WINDOW_XS</code> 统一控制，砖墙分垛、室内白灰皮开洞与窗扇同步（据 11-28 批注「北屋西堂屋的北侧窗户，移动到八仙桌上方（北屋东堂屋的窗户，按同等比例移动）」）；黄昏/夜晚与正面窗一样透出屋内暖光，不再是黑玻璃（11-28 批注「北屋中有灯了，北边的窗户和门不应该是黑的」）</td></tr>
+          <tr><td>室内照明</td><td>正房中间、东两间各一盏吊灯；西堂屋吊扇一把 + 八仙桌上方一根日光灯管；西屋一盏、东屋一盏（共 4 盏吊灯）</td><td><span class="tag green">已确认</span> 据 11-28 批注「西屋和北屋，都用灯点亮」：正屋三间、西屋、东屋各吊一只白炽灯（圆座 + 黑皮线 + 白瓷灯口 + 暖黄灯泡），随晨昏亮灭——白天不亮（灯泡发暗），黄昏、夜晚点亮；西屋门开敞、开门能看到屋里亮着灯，正房钢窗黄昏/夜晚微透、能看见屋里的灯与灯泡。原先为省事塞的「假内腔黑盒」与窗后补光已删，屋里有真实灯源；11-28 再按批注「北屋中有灯了，北边的窗户和门不应该是黑的」让正房后窗与钢门玻璃一起透光：白天仍是暗玻璃，黄昏/夜晚玻璃叠暖色自发光，门亮子、门扇玻璃、前后窗都能看见屋里点着灯。<strong>11-28 西堂屋屋顶再按实拍重做</strong>（批注「优化一下，西堂屋的屋顶」「房屋中间上方有个风扇」「灯在八仙桌上」）：西堂屋的灯泡吊灯改为<strong>房屋中间的三叶吊扇</strong>（米黄做旧塑料扇叶、奶白电机壳、细吊杆与吸顶罩、底下磨砂平镜；吊杆 0.4 m、扇叶偏低速缓转起装饰作用，不发光）+ <strong>八仙桌正上方一根 1.2 m 日光灯管</strong>（白塑料灯架 + 两头灯脚 + 细吊杆挂到吊顶，黄昏/夜晚发冷白光并投点光源，白天不亮）；中间、东两间仍是暖黄白炽吊灯</td></tr>
+          <tr><td>室内墙面 / 吊顶</td><td>白灰墙面；白吊顶底皮 2.95 m</td><td><span class="tag green">已确认</span> 据 11-28 批注「北屋的墙面是白色，北屋有吊顶也是白色」：正房三间（含两道隔墙的两面）通刷暖白灰皮，盖住砖墙内皮与毛石墙基；门窗洞按洞口留空、洞边露砖；白吊顶平在 2.95 m（与后窗洞顶同高），四周压进墙皮，吊灯圆座改贴吊顶底（原有挂屋脊下的皮线改短）；后墙毛石窗台与水泥过梁仍在，从室内看是正常窗台、窗楣。<strong>西堂屋吊顶按实拍加拼装板面</strong>：白板面留细窄拼缝（约 1.1 m 一格，浅灰凹线），贴墙顶一圈白色线脚（主带 + 上口压条，突出墙面约 4.5 cm、高约 9 cm），与屋内白色灰皮同色调、不上新漆</td></tr>
+          <tr><td>室内地面（东西堂屋）</td><td>0.5 m 地板砖，褪色玫瑰粉</td><td><span class="tag green">已确认</span> 据 11-28 实拍批注「地面材质：地板砖和地面颜色」：西侧堂屋铺 0.5 m 见方地板砖，褪色玫瑰粉底、烧制云斑与细麻点、米灰砖缝，砖面压在原砖地坪上 2 mm、四周插进墙皮，室内门洞下也铺过去；整体蒙灰、釉面微亮，不做新砖的亮。<strong>东侧堂屋同款</strong>（据同日东堂屋实拍，铺满东间 x 1.95–8.61、z −9.61–−5.33，门洞下同样铺通）。程序化 key <code>floorTile</code>；<strong>中间里间屋不铺砖</strong>，仍是屋内原始水泥地坪（与院内水泥同色、蒙灰）</td></tr>
+          <tr><td>西侧堂屋家具</td><td>基础体块，位置见 11-28 手绘平面</td><td><span class="tag green">已确认</span> 据 11-28 手绘平面（上北下南、左西右东）：<strong>大衣橱</strong>贴西墙北段（1.95 × 0.6 m、高 2.04，据 11-28 实拍正面照重做）：橙红松木三开门——两侧木框玻璃门内衬绿底粉花布、中间一整面穿衣镜，绿色塑料长拉手，顶上堆红塑料袋、枣红坐垫和几摞书，北侧门上挂一个红色小挂件；沙发靠北墙西段、茶几在沙发前：11-28 按批注「沙发材质，跟右侧沙发一致 沙发是圆角」重做——与东隔墙扶手椅同款的花布人造革（<code>floralVinyl</code>，奶黄底红蓝小花）+ 蜜色清漆圆棍木扶手/靠背顶档（<code>woodPolish</code>），座箱、两只坐垫、两只靠背垫全部换成圆角盒（<code>RoundedBoxGeometry</code>），不再是方角布沙发；茶几（1.4 × 0.6 m、面高约 0.47）铺奶黄花布桌布（程序化 <code>coffeeCloth</code>，据批注「茶几桌布」「优化一下茶几的桌面」）——褪色印花碎花、平纹织格、两道折痕与茶渍，四周下垂约 0.10 m；八仙桌（0.9 × 0.9 m、面高约 0.84）占东北角，桌面下<strong>东、西两面各做一对抽屉</strong>（共四只，木面 + 深缝 + 铁拉手，据 11-28 批注「八仙桌与四个抽屉 左右各一对」与「抽屉不在正面 而是左右两侧」），南、北两面只留素围板；桌西、桌东两把椅子都面南靠北墙、各距桌边 3 cm、面宽 0.47 m、进深 0.52 m（后者据 11-28 批注「椅子面长度不够 延伸出来 10cm」「左右两个椅子都延伸 10cm」由 0.42 加深 0.10，碰撞框随 <code>WEST_ROOM_FURNITURE</code> 同步）（据 11-28 批注「八仙桌左移，贴近椅子」与「这个椅子正过来，靠近八仙桌」，原西侧留 0.38 m 空隙、东侧椅子靠东墙面西），东隔墙边是<strong>两把同款木扶手椅</strong>并排（11-28 批注「这样的椅子有两个」「把当前的椅子右移30cm（椅子右边与门洞左边对齐）」「左侧让出来的空间，再放一把这样的椅子」；原靠东墙的普通椅子已按后续批注「去掉这个椅子」删除）：扶手椅为蜜色清漆木框 + 淡黄花布人造革坐垫/靠背，椅面上再铺一块暗红小垫，各占 0.72 × 0.74 m、背靠东隔墙、面西，南侧一把右边与门洞北边齐平、两椅之间及与邻椅留 3 cm；<strong>双人床在西南角、南北向摆</strong>（据 11-28 批注「西堂屋的床是南北方向的」+同日实拍：原东西向、床头贴西墙）：1.60（东西）× 2.05 m（南北）、深色老漆木床头板（高 1.04）贴南墙、位于正面西窗下方（窗台 1.2 高于床头板），床尾离大衣橱 0.2 m；床架外包粉色百褶床裙（围到离地 5 cm），面上粉红提花床罩 + 罩沿下一圈 7.5 cm 白提花边，床头一只白枕、一只青白条枕、一只红黄绿条枕（旧条子布枕巾，不是宽色带），床尾一条灰毯上堆一团黑衣服——照实拍的「刚起来没叠的床」；<strong>电视柜</strong>（1.8 × 0.365 m、台面高 0.46）贴南墙中段，11-28 第二轮按实拍细化（批注「优化一下电视柜和电视。把电视摆正，细节优化一下电视柜和电视的材质（例如电视左侧的花屏，背后的电线等）」）：橙红松木柜体分三格——东侧双开门（门板浅凹心 + 木旋钮 + 黄色旧胶带）、中间敞开格放旧影碟机/绿塑料袋/纸巾盒/搪瓷缸、西侧上下两只抽屉（木拉手 + 胶带），柜面换深胡桃贴皮 <code>cabinetTop</code>（中间被电视磨白、划痕与水渍）；柜面银灰 21 寸老彩电<strong>摆正朝北</strong>（不再偏床）：黑色转盘底座、4:3 黑屏、银灰机壳、底部喇叭带与按钮 + 绿色指示灯、侧面散热格栅、显像管后鼓包；电视左侧两只红花瓶插假花（奶白/橙/深红/灰粉）+ 白瓷瓶 + 绿啤酒瓶 + 叠好的灰布与小剪刀，右侧一堆粉色衣服，旁边一个黑色遥控器；背后一根白电线沿墙接到墙面双孔插座（插座带底板），另有一根黑线沿墙垂到柜后；<strong>门洞南侧、东隔墙与南墙的东南角里立一台立式风扇</strong>（据 11-28 批注「洗手台换成立式风扇」「风扇放在角落里」，原木架白盆已删）：奶油色塑料圆盘底座 + 立管 + 三叶笼头，扇面朝屋里，塑料发黄蒙灰、笼圈为发暗的镀铬丝，占 0.41 × 0.44 m。八仙桌与桌旁两把椅子按 11-28 实拍（照片里桌面盖着绿白格塑料布、看不到木面，按椅子和桌腿取色）改用户外旧漆枣红褐木纹 <code>woodTable</code>（2026-11-28 批注「按照真实的照片优化一下八仙桌和椅子的材质」：细直纹、漆面磨哑、磕碰污渍，roughness 0.65，不再用柜类深纹）；桌面铺<strong>绿白格塑料桌布</strong>（程序化 <code>tablecloth</code>，四边下垂约 0.12 m、盖到抽屉上沿，旧塑料布泛黄发灰、格线偏暗、折痕与油污斑点，2026-11-28 批注「八仙桌有桌布」）；桌旁两把椅子的靠背按实拍照改为<strong>三竖棂 + 上下横枨</strong>、上横枨做出头搭脑，不再是整块木板（批注「八仙桌椅背不是木板一块」）；其余家具用老榆木色程序化木纹（<code>woodFurniture</code>）与灰绿布面，扶手椅木框 <code>woodPolish</code>、花布面 <code>floralVinyl</code>；11-28 按实拍细化床、大衣橱、电视柜时新增 <code>pineWood</code>（橙红松木）、<code>greenFloral</code>（橱门绿底粉花布）、<code>mirrorGlass</code>（穿衣镜）、<code>pinkQuilt</code>（粉提花床罩）、<code>pinkSkirt</code>（粉百褶床裙）、<code>pillowStripeA/B</code>（条子布枕巾）、<code>crtPlastic</code>/<code>crtScreen</code>（老彩电外壳与黑屏）、<code>cabinetTop</code>（电视柜深胡桃贴皮台面）；<code>coffeeCloth</code> 为茶几桌布；漫游已把全部家具计入碰撞（床改为南北向后碰撞框随 <code>WEST_ROOM_FURNITURE.bed</code> 自动更新）；11-28 批注「西堂屋的八仙桌上，放几个茶叶盒白酒瓶和水杯」：绿白格桌布上摆了红/墨绿两只旧铁皮茶叶盒（褪金/银灰盖、正面标签）、绿玻璃二锅头（白标签红盖）、白瓷汾酒（蓝腰标金盖）各一瓶、三只玻璃水杯（前两只凉水、靠东一只剩半杯茶），均随桌布顶面摆放、不计碰撞</td></tr>
+          <tr><td>东侧堂屋家具</td><td>基础体块，位置见 11-28 手绘平面「东堂屋」与同日实拍</td><td><span class="tag green">已确认</span> 据 11-28 手绘平面（上北下南、左西右东）与同日实拍：北墙一张三人位沙发（2.05 × 0.62 m）、西墙一张双人位沙发（0.62 × 1.36 m）、东侧一张单人沙发（0.62 × 1.24 m），围住胶囊形<strong>玻璃茶几</strong>（1.70 × 0.66 m、面高 0.45，四条车木鼓肚转腿 + 腿顶/脚底镀铬箍、下层玻璃板；11-28 批注「茶几上下两层放点东西」：上层摆木茶盘 + 白瓷茶壶两只茶杯、白瓷盘四只橘子、黑色遥控器，下层放三本旧杂志、折起的旧报纸和纸巾盒，都控制在上下两层净高之内），<strong>三张沙发 11-28 再按批注「东堂屋的沙发效果」改为布艺</strong>，11-28 晚按批注「沙发使用浅色背景」把原黑色人造革外框改成<strong>浅米灰粗布外框</strong>（宽扶手、后背壳、底圈，靠枕后露出一圈浅布框；<code>sofaShell</code>，深木小脚），米白布座箱与坐垫（<code>ivoryFabric</code>），圆角盒（<code>RoundedBoxGeometry</code>）；靠背上散放靠枕——北墙三人位 3 条细条纹 + 右端 1 只棕叶印花，西墙双人位 2 只棕叶印花，东侧单人位 1 只棕叶印花，另有素色布靠枕位（<code>sofaLeaf</code>/<code>sofaStripe</code>，旧布洗得发软、边角泛黄）；双人床（1.90 × 2.06 m）床头贴北墙西段（x 5.50–7.40），白漆床架 + 印花床单（奶白底、橙红五瓣花），床尾铺红底白点被面（中央大红心，<code>redDotQuilt</code>），床头两垛叠好的旧被（红底白点、粉花、枣红、米白相间）、被垛上靠两幅婚纱照、被子前压一只品红塑料袋，照实拍「东堂屋的床」；<strong>大衣橱</strong>贴东墙北段（0.66 × 1.96 m、高 2.12），两侧褪色粉柜板、中间两扇白门、镀铬长拉手；两幅<strong>婚纱照</strong>靠在床头被垛上、贴北墙立着（0.92 × 0.68、0.60 × 0.50 m，白框白卡纸，大框在后、小框搭在前，只做海景/花丛与两个柔焦身影、不画脸）；北墙床头<strong>两张同样大</strong>的粉红底 <strong>BABY 娃娃海报</strong>（各 1.06 × 0.88 m，右幅已按 11-28 批注「左右两边的图画一样大（放大右侧的图画）」放大）夹一条窄红对联（<code>babyPoster</code>，白卡纸边、日晒褪色、四角胶带印，据 11-28 批注「墙上有娃娃壁画」）；白吊顶下从吊灯圆座向四墙放射彩色纸拉花、灯座旁挂几团彩纸花（据同日批注「东堂屋的吊顶」）；衣帽架在东南角窗前（深褐木三脚架 + 三层挂臂）；床脚一块<strong>红旗毯</strong>（正红绒面、双金边与角花）；<strong>门口不放橱柜</strong>——原平面西南段的未名色块曾按矮柜试做，11-28 批注「东堂屋门口没有橱子」已删，改在<strong>门旁西南角放一个搪瓷脸盆架</strong>（11-28 批注「角落里放一个洗脸盆架子」：掉漆墨绿钢管架 + 白底蓝沿搪瓷盆 + 搭一条旧毛巾）；墙脚一圈约 9 cm 深枣红瓷砖踢脚线（据实拍，高度<span class="tag amber">估算</span>）；地面与西堂屋同为玫瑰粉地板砖；全部家具与脸盆架已计入漫游碰撞；11-28 批注「东堂屋的沙发和床添加坐下」：三张沙发与双人床床尾均可坐，详见坐点行</td></tr>
+          <tr><td>里间屋家具</td><td>基础体块，位置见 11-28 手绘平面「里间屋」与同日实拍</td><td><span class="tag green">已确认</span> 据 11-28 手绘平面（上北下南、左西右东，指北屋里间屋即中间一间，x −1.8…1.8、z −9.70…−5.30）与同日实拍：<strong>单人床</strong>在西北角、床头贴西墙（1.93 × 1.15 m）：老漆木框 + 白床裙，蓝白格床单（程序化 <code>plaidBlue</code>，米白底 + 蓝格 + 磨白与折痕），东侧床头板下一只白枕、一只蓝印花枕，床中三床叠被（橙、灰、枣红圆角盒）、一只棕熊玩具；北墙钉一根铁杆，挂一整幅浅蓝底白花布（程序化 <code>blueCloth</code>，7 朵白花、两道竖接缝），垂到床头。西墙中段是<strong>黑色电脑桌</strong>（1.4 × 0.5 m、面高 0.72，据实拍）：黑台面 + 深色铁腿 + 键盘托（黑键盘），桌面上是<strong>薄液晶显示器</strong>（朝东、居中：0.42 × 0.31 m 的薄屏 + 立柱底座，屏身仅约 4 cm 厚；11-28 按批注「里间屋的电脑屏幕是液晶显示屏，很薄，不是大盒子」，原 CRT 大盒子已换；此前「液晶显示屏居中展示」的居中位置保留）、小架放红色电话机、黄/绿书与灰音箱，桌上一只搪瓷缸、一本黄书，桌下<strong>黑色主机</strong>（靠北端＝坐下时的右手边，据批注「主机黑色放右边」；键盘在桌下二层托板上，据批注「键盘放二层」），背后两根线缆（墙上原先试贴的两张春联已按批注「删掉春联」删除）。桌东一把<strong>老木椅</strong>（蜜色清漆座面 + 斜铁腿 + 靠背横档）。东北角是<strong>杂物堆</strong>：矮桌（0.86 × 0.43 m、面高 0.46）上叠三只白搪瓷碗（11-28 批注「把这个盘子改成白色的」：碗身与圈口都改米白/白，去掉了原来的蓝圈）+ 案板 + 单只碗，桌旁木米箱、两条扎口米袋、桌下一只墨绿旧皮箱、一把黍帚靠东墙、地上一只红塑料盆。东墙中段<strong>铸铁煤炉</strong>（0.42 × 0.42 m）：炉身 + 炉圈 + 炉门/灰斗 + 炉面铁圈，一只铝壶，铁皮烟囱接吊顶。<strong>盆架</strong>挪到东门北侧（11-28 按批注「洗脸盆和洗脸盆架子放这」，从东南角移到煤炉与东门之间的东墙下、背板贴墙）：木框 + 白底蓝沿搪瓷盆 + 背板小镜 + 毛巾杆（一条蓝白格、一条米白毛巾）、杯子和绿暖壶。西南角<strong>橱柜</strong>（1.20 × 0.46 m、面高 0.85，橙红松木 <code>pineWood</code> + 深胡桃台面 <code>cabinetTop</code>）：<strong>上面一排三只抽屉</strong>（均分、木旋钮），<strong>下面对开两扇门</strong>收碗筷（浅凹心板 + 两只木旋钮、横向中冒头与两端立梃，柜脚缩进留踢脚），柜顶叠碗 + 竹筷笼，柜门贴两道旧胶带；11-28 按批注「橱柜和揉面板加宽」柜体加宽到贴西墙、面宽 1.20 m、进深 0.46 m。橱柜东侧<strong>揉面板</strong>（0.91 × 0.38 m）：面高 0.45 m，<strong>比橱柜矮 0.40 m</strong>（据 11-28 要求「揉面板比橱柜矮40cm」：0.85 − 0.40 = 0.45），外八撇木腿 + 围板 + 下横枨，面上擀面杖、一团面、一层薄面粉。东南角靠南墙一只<strong>陶水缸</strong>（径约 0.65 m、高 0.72，缸心距东墙约 0.33 m、距南墙约 0.36 m）：车陶罐腹 + 缸沿 + 水面 + 釉带；11-28 按批注「水缸放在角落里」「水缸一半用木头遮住」「水勺放在木头上」，<strong>靠墙半边盖一块旧木板</strong>（半圆板 + 中缝一道压条），一把<strong>铁水勺平放在木板上</strong>。家具全部计入漫游碰撞（<code>MIDDLE_ROOM_FURNITURE</code>），西、东两个门洞保持通行；11-28 批注「里间屋的墙皮太白了，做旧一些」：里间屋四面墙皮改用旧墙皮材质 <code>plasterAged</code>（发灰发黄的底子、大片灰褐烟渍水渍、起皮白斑、细裂纹，靠下更脏），分界落在两侧隔墙内皮（x ±1.65），两侧堂屋仍刷原白灰；11-28 批注「水缸处的墙面之前是放炉子的，所以墙面更黑（烧火导致的烟灰）」：东南角水缸后的南墙与东隔墙各贴一片浓烟灰 <code>sootHeavy</code>（底部积灰浓、向上收成歪斜烟柱、斑驳颗粒、边缘羽化；南墙贴片避开窗洞、东墙贴片止于门洞边），两片在墙角叠出更浓的烟灰</td></tr>
+          <tr><td>院内地面</td><td>18 × 19 m 整体水泥地 + 四处土地</td><td><span class="tag green">已确认</span> 院子浇筑整片水泥地面：灰白水泥本色、深浅补块、细裂缝，不铺砖径（据实拍）；院心、檐下统一铺地，院外胡同仍为土路。另有<strong>四处未打水泥、仍是土地</strong>：正房与西屋之间的空隙（x=−9…−5、z=−5…−2.19）、正房与东屋之间的空隙（x=5.4…9、z 同上），以及大门门房地面连同到迎门墙之间的整条过道（x=−9…−1.86、z=4.5…9，即从大门底到迎门墙、从南屋北墙线一直到南院墙），以及<strong>南屋前整条横带</strong>（x=−5…5.4、z=3.2…4.5，西屋东墙到东屋西墙之间、南屋北墙线往北 1.3 m，三轮车与晾衣杆那一行），均为夯土素面，不铺砖（据 11-27 批注「这三个地方是土地，不是水泥地」「大门下方到迎门墙之间也是土地（不是水泥地，也不是砖地）」「大门底部是土地，不是砖地」「这边是土地，不是水泥地」；原门房地面砖已删）</td></tr>
+          <tr><td>台基 / 月台</td><td>0.25 m / 无月台</td><td><span class="tag green">已确认</span> 正面不设月台前出，石基直落水泥地面、窗下无台阶，台阶只在两处门口：<strong>两级薄石板</strong>（板厚约 0.06 m、面高约 0.12 / 0.25 m，<strong>两级合计 0.25 m ＝石基一层</strong>、顶板与门槛齐平；薄板下垫层退进 8 cm 落阴影，不做第三级；据 11-27 批注「现实台阶很薄」「台阶是两级，往下放一下」及实拍批注「两个台阶的高度与一层石头的高度一致」，台基由 0.45 降到 0.25、门高随之 2.25→2.45，门顶仍 2.7）；石基为<strong>灰白条石</strong>（0–0.9 m，外皮凸出砖墙约 2.5 cm；11-28 批注「屋子的石头地基的材质偏暗，改成灰白吧」：贴图整体提亮到灰白、砂浆缝也放浅，保留斑驳与錾痕，其中顶部 0.775–0.9 m 为一皮竖砖：砖高约 0.115 m 立放（一皮约两皮顺砖高）、露出砖面宽约 0.053 m，稍退进石基），窗下 0.9–1.2 m 改砖砌到窗台；山墙与后墙下另有自地面砌起的毛石墙基（约 0.9 m，石皮略凸出砖墙，顶上同样一皮竖砖），与西屋同高（据 11-27 实拍；竖砖据 11-27 批注「石头地基和砖墙之间的砖是竖起来的」，全屋各石基一致，迎门墙无石基故不砌)；<strong>贴地第一层外凸石脚</strong>：各石基最下一层整体外凸约 2–3 cm，再零星嵌一圈大小、高低不一的外凸石（同为灰白调），做出老石基脚被地面磨出的凹凸质感（据 11-28 批注「帮我把整个院子的第一层石头突出来一点（这样更有质感）」，正房前/后/山墙、西屋、大门、院墙与东屋矮石基统一做）</td></tr>
+          <tr><td>院落基座</td><td>整院一块实体台基，约 23.6 × 24.2 × 0.6 m</td><td><span class="tag green">已确认</span> 整座院子（含南屋、浴室、西侧胡同）往下接一块实体台基，<strong>从低处或下方看不再悬空镂空</strong>（据 11-28 批注「从底部往上看是镂空的，帮我补上底部的基座」）；基座顶面压在场地平面之下约 2 cm，俯视/院内视角完全看不见；同时<strong>不允许镜头钻到地下往上看</strong>（同一批注）：轨道旋转时机位高度钳制在院内地面之上（最低约 0.4 m），俯仰角上限仍限制在地平线附近</td></tr>
+          <tr><td>檐口高 / 屋脊高</td><td>3.35 m / 5.40 m</td><td><span class="tag amber">估算</span> 硬山双坡，前后出檐 0.6 m；砖墙整体加高 30 cm（据 11-27 批注「将整个墙高抬高30cm」：只加砖墙、石基 0.9 m 不动，原檐 3.05 / 脊 5.10，坡度不变）；山尖按含出檐的屋面坡度砌筑、砖砌到瓦底，山墙与屋面之间不留缝（据 11-27 批注「砖墙与房屋之间有空隙」：原三角山墙按半进深起坡，比瓦底低、山墙尾露天空，已改为随瓦底的梯形）；以你实测为准</td></tr>
+          <tr><td>院墙</td><td>高 2.20 m：下段毛石墙基约 0.9 m + 上段红砖清水墙；厚 0.32 m</td><td><span class="tag green">已确认</span> 下石上砖的两段式做法、石基顶上一皮竖砖（据实拍与 11-27 批注）；高度/厚度为<span class="tag amber">估算</span>，顶部水泥压顶；<strong>西屋、大门一段院墙随屋身抬到 2.9 m</strong>（据 11-27 批注，比其余院墙高 30 cm）；西院墙外皮与正房西山墙同一平面（北屋西北角外凸、西屋墙不凸出），<strong>东院墙外皮与正房东山墙同一平面</strong>（据 11-27 批注收进，原来凸出 0.31 m）；东屋一段不压顶，屋身砖墙直接接到 3.35 m 高</td></tr>
+          <tr><td>大门</td><td>朝西开，外墙洞口 3.0 × 2.45 m，退进的内嵌墙门洞 1.8 × 2.1 m（门洞这截墙厚 0.55 m）</td><td><span class="tag green">已确认</span> 位于西屋南端一间、正对南屋西墙（迎门墙）；与西屋同体同屋面，不再另起门楼；门洞尺寸为<span class="tag amber">估算</span>，<strong>双扇锈褐色铁门</strong>（默认关闭、走近自动推开），可过农用三轮/面包车；<strong>门洞三层内嵌</strong>（据 11-27 示意图，外墙→内嵌墙→大门）：门洞这一截院墙加厚到 0.55 m；外墙面开 3.0 m 宽 × 2.45 m 高的洞口，退进 0.31 m 的内嵌层再开 1.8 m × 2.1 m 门洞，门扇四周露砖边——左右各 0.6 m 宽（11-27 批注加宽）、顶部 0.35 m 高（11-27 批注：上方内嵌位置加高，留贴横批），洞口四壁即砖的厚度、不另贴砖圈；<strong>春联贴在内嵌门洞两侧竖面</strong>（朝外的砖面各一条褪色红纸竖联，宽 0.25 m × 高 1.55 m、手写墨字清晰可辨——上联「天增岁月人增寿」、下联「春满乾坤福满门」；外墙面不贴）；<strong>内嵌门洞上沿（2.1–2.45 m）朝西贴横批</strong>「迎春接福」（1.08 × 0.25 m，与春联同比例缩到 5/6；据 11-28 批注「春联缩小一下，左右侧往上放一点，横批同比例缩小一点」：竖联顶离门洞上沿约 0.15 m、下摆离地约 0.4 m）；横批正上方为<strong>水泥横条 0.2 m 高（2.45–2.65 m，总长 3.3 m——比外墙洞口两端各多出 0.15 m，据 11-27 批注「大门口的水泥条缩短，框起来的删掉」+「稍微出来一点，按照蓝色框」）</strong>，其上 0.25 m 砖带到檐口（2.65–2.9 m）；铁门扇 1.8 × 2.1 嵌在内端，<strong>默认关闭</strong>（中缝对在门洞中线）、人走近约 1.75 m 自动向门屋内推开（据 11-28 批注「大门默认关闭，走进时才自动打开」），墙顶压混凝土墙帽；洞口四壁全为砖、无门框装饰，门外<strong>不设台阶</strong>、地面与胡同齐平（据 11-27 实拍批注）</td></tr>
+          <tr><td>迎门墙</td><td>即南屋西墙本身：南屋北墙至南墙，长约 4.5 m（＝南屋进深）；<strong>厚 0.5 m（加厚墙）</strong>；<strong>顶部是平的（据 11-27 批注「迎门墙上方是平的」）</strong>：砖砌水平墙顶、取南端屋面上方一皮砖为标高（约 2.86 m＝南端 2.78 + 0.08），不再随屋面北低南高倾斜；墙顶无石基、砖砌到地（全高 2.86 m）</td><td><span class="tag green">已确认</span> 一墙两用、不向北出头；<strong>墙下无石头地基</strong>，红砖直砌到地面；<strong>加厚墙</strong>，顶部为水平砖墙顶（约 2.86 m），南端只比棚顶高一皮砖、往北逐渐高出棚顶（北端棚檐 2.28 m），南屋棚顶西边从墙东面起、不挑出墙外——进门只看见迎门墙、看不见南屋棚子（据 11-27 实拍批注与「迎门墙上方是平的」）；北端有一截略厚的砖垛（顶部出小砖檐、略高于压顶），朝大门一面为<strong>整面砖墙</strong>——没有门洞、没有壁龛（据 11-27 批注「这里没有门洞，是砖墙」，原壁龛已删）；高度为<span class="tag amber">估算</span></td></tr>
+          <tr><td>花池</td><td>南屋西墙前 1 m 宽 × 4.3 m 长</td><td><span class="tag green">已确认</span> 迎门墙（南屋西墙）前方留 1 米种花草；长度随墙、具体种什么待定</td></tr>
+          <tr><td>配房与正房间距</td><td>2.8 m</td><td><span class="tag green">已确认</span> 西屋、东屋北墙距正房南墙 2.8 m（11-27 批注：原 1.8 m 加 1 m，加长走南北总长）；正面无月台前出，净过道约 2.5 m</td></tr>
+          <tr><td>西北角石磙</td><td>直径约 0.55 m、长 0.86 m</td><td><span class="tag green">已确认</span> 正房西北角背面（北侧）墙根横躺一只石磙（碌碡），脚边散几块旧砖（据 11-27 实拍）</td></tr>
+          <tr><td>西北角柳树</td><td>整树约 7 m，高出屋脊</td><td><span class="tag green">已确认</span> 院外西北角、石磙东北方约 3 m、正房后墙外约 3 m 一棵柳树，垂枝（据 11-27 批注「房屋的西北角有一颗柳树」「在石磙的东北方」「柳树要高于房檐」「柳树再往东北方向移动2米」「树太小。继续加高」）</td></tr>
+          <tr><td>西屋（北段屋身）</td><td>4.0 × 6.7 m</td><td><span class="tag amber">估算</span> 贴西墙、与正房留 2.8 m；南端紧接大门间，同一栋、同一屋面；<strong>檐口 2.9 m、屋脊 3.9 m</strong>（11-27 批注：西屋和大门处的墙加高 30 cm，原檐 2.6 / 脊 3.6）；朝院一面<strong>门开着</strong>（据 11-27 批注「西屋的门是开的」）：保留与正房同款墨绿钢门框与上部三格固定亮子，门扇敞开不画、洞口透黑，门上<strong>没有雨棚</strong>；门宽 1.0 m，门洞下先垫<strong>一层毛石门槛</strong>（0.25 m、与室内地面齐平，门坐在石台上；据 11-28 批注「西屋的地面比院子高一个石头地基」：室内整体垫高<strong>一层石基（0.25 m，毛石纹理一层）</strong>——石砌地台 + 上面一层夯土面；原先按「约 40 cm」做到 0.4，复查批注「高于两层石头」后压回一层）；门洞上沿 2.66 m＝檐口 2.9 m 下 4 皮砖（据 11-27 批注「西屋门窗上方，有四层砖的高度」）；门位偏北：11-27 批注北移后再南移 0.3 m；南半一扇<strong>竖长绿漆钢窗</strong>（宽 0.95 m、窗台 1.14 m＝石基顶 0.9 m 再上 4 皮砖、顶 2.66 m 与门上沿同高：顶上横档以上一排<strong>三扇小气窗</strong>，其下中竖梃 + 中横梃分成 <strong>2×2 四格</strong>，窄石窗台，据 11-27 实拍）；墙基与正房同款<strong>浅灰条石/毛石砌块</strong>、错缝灰浆缝毕露，石基顶上一皮<strong>竖砖</strong>（据 11-27 批注与实拍）；用途（储物/住人）待确认</td></tr>
+          <tr><td>西屋室内</td><td>一床一桌，其余空着</td><td><span class="tag green">已确认</span> 据 11-28 手绘「西屋」平面（门洞在东墙偏北，图面左南右北、上西下东）：<strong>双人床</strong>占西南角（1.80 × 2.00 m，床头贴南隔墙、西侧贴院墙），旧木框 + 床板草席，床上两件<strong>棉花包</strong>并排、另一件压在上头（白粗布裹包 + 两道麻绳十字捆扎），床头一床旧棉被对折、一只灰枕；<strong>八仙桌</strong>（0.95 × 0.95 m、面高 0.79 m）贴西墙、正对朝院门洞，光板旧漆木桌（四腿 + 牙板 + 下横枨、不铺桌布）；桌下堆<strong>旧木箱</strong>（暗褐木箱 + 两道黑铁皮箍）、<strong>粗陶坛</strong>（鼓腹收口，坛口布盖压一块石头）、<strong>草绳捆</strong>（据同日批注「八仙桌下有些杂物」）。西墙毛石墙脚比砖面凸出 6 cm，家具离墙面留 3 cm、不插进石脚。床、桌计入漫游碰撞（<code>WEST_WING_FURNITURE</code>），屋内其余保持空旷</td></tr>
+          <tr><td>西屋南端·大门间</td><td>4.0 × 4.5 m</td><td><span class="tag green">已确认</span> 大门就是西屋的一间：南北长度与南屋相同，西墙开门朝西，院内一侧全开、直接通院；门洞宽 1.8 m × 高 2.1 m（门洞这截墙加厚到 0.55 m；据 11-27 示意图外墙→内嵌墙→大门三层内嵌：外墙面先开 3.0 × 2.45 m 洞口），墙随屋身抬到檐口 2.9 m；<strong>与西屋之间有一道砖砌隔墙</strong>，位置与南屋北墙对齐（z=4.5）、砖砌到屋面、随屋脊起坡成山尖（中间凸起、不是平顶，据 11-27 批注「大门与西屋之间的墙，是凸起的，不是平的」）、砖砌到地面无石基（据 11-27 批注「南屋的北墙对齐，西屋和大门门洞之前有一道墙」）</td></tr>
+          <tr><td>东屋</td><td>3.6 × 6.7 m，墙高 3.35 m</td><td><span class="tag green">已确认</span> 贴东墙、与正房留 2.8 m；南北长度与西屋一致（6.7 m），内部是一整间、<strong>没有隔墙</strong>（据批注「东屋内部没有墙，把东屋内部的墙去掉」），屋内吊一只白炽电灯（据批注「给东屋加一个电灯」；随晨昏亮灭）；砖墙水泥平顶（非坡瓦），<strong>屋顶是整块平板、无女儿墙/无凸起棱</strong>；墙基<strong>只有一层毛石（石层约 0.35 m）</strong>、上面同样砌一皮竖砖（合计约 0.475 m），不走院墙 0.9 m 石基；朝院一面只有<strong>一处门洞（不装门扇、偏北，洞口宽 1.4 m × 高 2.7 m；宽度据 11-27 批注北边不动、向南加宽；门洞下垫一层毛石门槛 0.25 m，与室内地面齐平（据 11-28 批注「东屋的地面比院子高一个石头地基」：室内整体垫高一层石基——石砌地台 + 上面夯土面；原先按「约 40 cm」做到 0.4，复查「高于两层石头」后压回一层 0.25 m））+ 南端一扇窗（1.2 宽 × 1.3 高，窗台 1.4 不动，窗上沿与门洞上沿同高 2.7；门洞、窗户上沿一起由 2.4 抬高 0.3，据 11-27 批注「门的第一层是石头，然后把门洞和窗户向上加高」；门、窗顶各加一道<strong>白色水泥过梁</strong>，厚 0.12、两端各比洞口宽出 0.2，据 11-27 批注「这里是白色的水泥条」）</strong>，墙身比南侧浴室、茅房明显高（据 11-27 实拍；11-27 再在 2.85 基础上加高 0.5 m 到 3.35，浴室、茅房不变）；<strong>室内为土黄色旧砖铺地</strong>（<code>wingBrickFloor</code>，8 列 16 行错缝、带油渍水印与扫痕，据 11-28 实拍；11-28 再按批注「地面是砖面，但颜色是土黄色」把砖色从红褐调到土黄）；北半作厨房（据 11-28 手绘「东屋」平面与实拍）：<strong>灶头横向</strong>贴东墙、正对朝院门洞，南北通长 2.0 m、进深 1.0 m、台面高 0.86 m（11-28 再据批注「灶加宽」把进深由 0.8 加宽到 1.0 m），水泥抹面（<code>stoveCement</code>）带抹子痕与细裂纹，北头<strong>大锅</strong>（半球铁锅 + 偏搭的铝锅盖；据 11-28 第二批批注「这个锅往南移动30cm」<strong>往南移 30 cm</strong>，z −1.04 → −0.74）、北头小锅已按批注「去掉这个小锅」<strong>去掉</strong>；台面<strong>左侧（北侧、锅在右侧）</strong>集中摆盘盆：白盘、平放锅盖、搪瓷盆装青菜、白碗红边（据同日批注「把盘子和盆放在左侧（锅在右侧）」），<strong>灶口朝南</strong>：黑灶门开在灶体<strong>南端短面</strong>（内黑、铸铁门框、下方炉灰口；据 11-28 批注「灶口朝南。不是正对东屋的门」），<strong>西面长边为平整水泥、不开灶门</strong>（据同日批注「这边是平的」），北头<strong>黑铁烟囱</strong>直上平顶并两道墙箍，灶后墙面与灶门上沿<strong>烟熏</strong>（<code>soot</code> 透明贴片）；灶头南头靠东墙立<strong>大箅子</strong>（竹木圆屉，直径约 0.62 m），东南角<strong>柴火堆</strong>（劈柴断面朝外码垛、斜靠长杆、散落柴枝）与一把<strong>扫帚</strong>；西北角<strong>锈铁矮桌</strong>上放蓝壳<strong>单眼煤气灶</strong>（铸铁炉圈、红旋钮）、桌旁<strong>煤气罐</strong>（黑胶管接灶）、墙面上方一只<strong>白瓷拉线开关</strong>（据 11-28 批注「煤气罐上方有个开关」：方形瓷座 + 拨片 + 垂下的黑拉绳与瓷坠，中心高约 1.22 m）、靠西墙一只<strong>白粮袋</strong>；灶前地上两只白盆/盘；家具均计入漫游碰撞（<code>EAST_WING_FURNITURE</code>）</td></tr>
+          <tr><td>浴室</td><td>3.6 × 2.2 m</td><td><span class="tag amber">估算</span> 紧接东屋南侧，门朝西开向夹道、门宽约 0.8 m；砖混平顶，后期加建的可能性大</td></tr>
+          <tr><td>走道（浴室与茅房之间）</td><td>3.6 × 0.9 m</td><td><span class="tag green">已确认</span> 东西向横穿东侧一列，西口通南屋东侧夹道，男女厕由此进入</td></tr>
+          <tr><td>茅房</td><td>3.6 × 1.4 m</td><td><span class="tag green">已确认</span> 东南角：女厕（西）与男厕（东）各 1.8 m 宽，均由北侧走道进入；浴室＋走道＋茅房合计 4.5 m，与南屋同长；进深为<span class="tag amber">估算</span></td></tr>
+          <tr><td>南屋</td><td>4.2 × 4.5 m（东端延到夹道口），北檐 2.28 m、南端 2.78 m（据 11-27 批注整体降 0.27 m：北檐只比隔墙压顶高一皮砖，据「太高了，保留一行砖就行」；南端只比南院墙压顶（2.7）高一皮砖，据「只保留一行砖的高度，红色框中的去掉」，原 3.03；原 2.55 / 3.30）</td><td><span class="tag green">已确认</span> 靠南墙、略偏东；<strong>单坡简陋屋棚</strong>：北低南高、无中脊，露明椽子，北檐一道水泥压边；面向浴室/茅房的<strong>东侧不砌墙</strong>、敞开；北墙朝院：下部实墙，檐下一排<strong>通风洞</strong>（东段 7 个、西段 5 个；洞宽 0.17/0.19 m、高 0.36 m，两段之间砖垛约 0.28 m，洞排自迎门墙北端砖垛的东面起排（西段 5 洞全部露在砖垛以东，西端留约 0.06 m 砖）、东段贴南屋东北角留约 0.08 m 砖；整体东移 0.4 m 据批注「砖洞再往左移动 40cm，确保右半部分有五个转洞」；砖垛分隔、内里存物，部分洞用砖泥封死；<strong>洞是真实通洞</strong>（据 11-28 批注「不应该是黑盒子，而是透光的砖洞」：原假内腔黑盒已删，洞里透光、能看见对面）；洞下木托板、洞上白灰木压梁，据 11-27 实拍批注「七个洞」「五个洞」）；南屋东侧隔墙<strong>门东段（贴浴室一侧）</strong>檐下开<strong>三个通风洞</strong>（洞高 0.36 m、与南屋北墙那排洞同高同标高：1.64–2.0 m，据 11-28 批注「左侧的砖洞高度与右侧一致」；竖长方形）、白水泥压顶，门西段（贴南屋）为整面砖墙、无洞（据 11-27 批注「三个洞」「放在门的左侧」）；浴室墙角靠一把大扫帚和一把铁锹（据 11-27 批注「扫把和铁锹放咋墙角」）；西墙即迎门墙（一墙两用），全长挡在大门前方；迎门墙<strong>厚 0.5 m、顶部为水平砖顶（约 2.86 m，南端屋面上方一皮砖）</strong>，不随屋面倾斜（据 11-27 批注「迎门墙上方是平的」），棚顶西边从墙东面起、不挑出墙外，进门只见墙不见棚；迎门墙砖砌到地、无石基（故无竖砖层），北端砖垛为整面砖墙、无门洞无壁龛（据 11-27 批注「这里没有门洞，是砖墙」）；南屋墙身（北墙、南墙）砖砌直落地面、无石基，故也无竖砖层（据 11-27 批注「南屋墙下是砖，而不是石头」）</td></tr>
+          <tr><td>南屋棚下</td><td>棚内可走 x −1.36…2.31、z 4.5…8.76</td><td><span class="tag green">已确认</span> 据 11-28 实拍「南屋下的板车和大黄狗」：棚下地面为<strong>泥土地</strong>（院内其余铺水泥，据实拍）；紧贴北墙停一辆<strong>旧木板车</strong>（据 11-28 批注「把板车横过来」：沿北墙东西向横放、车辕朝东搭地探出棚口约 0.6 m）：六条晒白车板、两侧三层旧栏板略外撇、栏板顶沿残存旧绿漆、竖筋加固、两只残绿漆辐条木轮、两根长辕前端搭地；一条<strong>大黄狗</strong>（黄毛、胸口白毛、红项圈，长铁链沿地面绕到梧桐树干上；四肢按肩/胯圆球 + 锥形小腿 + 奶油色爪子重新连成整条腿，据 11-28 批注「狗子腿断了」）改站在板车南侧的空地上、面朝棚口（据 11-28 批注「把大黄放在这里」）；南墙一带堆<strong>灰白旧渔网</strong>（据 11-28 批注「红网太扎眼，改灰」：灰褐色脏旧网，网眼镂空可透视，多团揉皱、带网结、部分覆在旧木轮上）、旧木轮、倒扣竹筐、草捆，散落秸秆与碎砖；北墙根斜靠几块旧木板；地上铺蓝/灰塑料布，狗脚下一片褪色粉塑料布；板车、狗、渔网堆、竹筐、花池均计入漫游碰撞</td></tr>
+          <tr><td>南屋东侧隔墙</td><td>长约 3.1 m，门洞净宽 1.15 m × 高 1.95 m，门洞中心偏西（x=3.15，距南屋 0.27 m）</td><td><span class="tag green">已确认</span> 南屋东北角到浴室西墙的一道隔墙，把浴室、走道、茅房前的<strong>夹道</strong>与院子隔开；偏西（贴南屋）开宽门洞、<strong>不装门扇</strong>，夹道口与北墙通风洞之间约 0.35 m 砖垛（洞排东移 0.4 m 后）；墙身同南屋砖砌直落地面、无石基与竖砖层（据 11-27 批注「南屋墙下是砖，而不是石头」）；门东段檐下三个通风洞（据「放在门的左侧」；洞高 0.36 m，上沿 2.0 m、下沿 1.64 m 与南屋北墙洞排一条水平带，据 11-28 批注「左侧的砖洞高度与右侧一致」），门西段整面砖墙；洞为真实通洞、透光（据 11-28 批注，原黑洞面片已删）；北墙角靠大扫帚、铁锹（据「扫把和铁锹放咋墙角」）；墙高 2.2 m 为<span class="tag amber">估算</span></td></tr>
+          <tr><td>南屋前三轮车</td><td>车长约 2.4 m</td><td><span class="tag green">已确认</span> 南屋前泥土地带停一辆农用三轮（旧蓝漆货厢，车头朝东）：前叉/车把/圆车灯、油箱、带散热片的发动机、脚踏横杆、座椅带弹簧靠背、后轴差速包与钢板弹簧、带花纹后轮、货厢木板底＋侧面竖筋＋尾门竖筋/合页/门闩/尾灯、锈斑与泥点（据 11-27 实拍，11-28 按批注「仔细做一下三轮车」细化重做）</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><strong>尺寸来源：</strong>院落 18×19、正房 18×5.0（屋内三间）、五等开间与“窗门窗门窗”来自你的布局图；其余为按草图比例推算的起稿值。请在“需要你确认”一节逐项核对，改参数后整座院子会一起重算。</div>
+
+      <h3 id="inventory">3.4 场景清单</h3>
+      <table>
+        <thead><tr><th>分组</th><th>内容</th><th>优先级</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>正房</td><td>台基、五间墙体（内隔两道）、三窗两门、双坡瓦顶、瓦垄、屋脊、檐口（屋脊无烟囱，据 11-27 批注「去掉房顶上的烟囱」）、<strong>室内白灰墙面与白吊顶</strong>（11-28）</td><td><span class="prio p0">P0</span></td><td>骨架、三窗两门与室内白墙白吊顶均已按本版搭好；西、东两侧堂屋都已铺 0.5 m 玫瑰粉地板砖并摆入基础家具（西间含门洞旁木扶手椅，东间含会客三件套、玻璃茶几、婚床、大衣橱、婚纱照与门旁脸盆架，见 3.3 参数表与 4.4 漫游），只剩中间堂屋地面与家具后续补</td></tr>
+          <tr><td>院门</td><td>西墙大门、双扇锈褐色铁门（默认关闭、走近自动推开）、石门槛</td><td><span class="prio p0">P0</span></td><td>大门是西屋最南一间，穿门屋入院，与西屋同一屋面</td></tr>
+          <tr><td>围合</td><td>院墙（下毛石墙基、上红砖）、压顶、迎门墙（与南屋西墙同一道墙）、南屋东侧隔墙（偏西开宽门洞、无门扇）</td><td><span class="prio p0">P0</span></td><td>进门以迎门墙挡住直望，北转过道进院</td></tr>
+          <tr><td>配房</td><td>西屋；东屋（整间、内部无隔墙）；南屋；南屋东侧夹道；浴室；走道；茅房（女厕/男厕）</td><td><span class="prio p0">P0</span></td><td>东侧沿墙连续排列，决定院子的真实轮廓</td></tr>
+          <tr><td>生活道具</td><td>晾衣绳（<strong>从西屋东墙的窗户拉到东屋西墙的窗户、横跨整院，衣服挂西屋一侧</strong>，院心不再立木杆——据 11-27 批注「从西屋到东屋的窗户上，有个晾衣绳」「去掉这个柱子」）、迎门墙前 1 m 花池；<strong>北屋与西屋之间空隙的西南角放一堆煤、用塑料布盖着</strong>（布边压碎砖，据 11-27 批注「放着一堆碳，用塑料布盖着」；11-28 批注「之前的煤炭，往西南角放置」：从空隙西头挪到西院墙与西屋北墙的夹角）；<strong>北屋与东屋之间空隙、靠东屋一侧停一台小四轮拖拉机头</strong>（车头朝西；<strong>11-28 批注重做</strong>：按真车比例补后大轮/前小轮的花纹与钢圈、圆顶机罩与散热格栅、两只圆灯、竖排气管 + 消声器、三辐方向盘、座椅、弧形挡泥板与支架、暗红旧漆，据批注「现在的拖拉机头太假了」）；南屋屋顶竹竿杂物堆（顺坡长竹竿 + 横杆 + 东端干草 + 蓝塑料布，据 11-27 实拍批注「南屋屋顶上有些竹子和杂物」）、北墙前斜倚的细竹竿</td><td><span class="prio p1">P1</span></td><td>院内除梧桐与两棵石榴树外不再种其他树（院外西北角另有一棵柳树，见上）；不做石桌、压水井、水缸；花池种花草（品种待定）；拖拉机只做机头不带拖斗</td></tr>
+          <tr><td>植物</td><td>院内梧桐 ×1（南屋穿顶，正房—西屋缝隙那棵已去掉）；<strong>石榴树 ×2</strong>（东侧 1 棵在正房—东屋空隙、正房东窗下，约 2.0 m，顶梢到窗高一半，带几颗红石榴；据 11-28 批注「这里有个石榴树，差不多到窗户一半的高度」；同日批注「石榴树往西移动40cm」：树心 x 6.72 → 6.32；再据「石榴树继续往西移动30cm」→ 6.02（仍位于东窗下）；西侧 1 棵在正房—西屋空隙、正房西窗前，树心 x −6.02、z −4.15，与东侧关于窗户对称、距正房墙面约 0.8 m，据 11-28 批注「北屋和西屋之间的空隙有个石榴树」）；院外西北角柳树 ×1（石磙东北约 3 m、正房后墙外，整树约 7 m 高过屋脊）；<strong>院外不再布置杨树与邻家房屋</strong>（据 11-28 批注「去掉小院周围的树和房子」），麦田仅保留地面贴图</td><td><span class="prio p1">P1</span></td><td>梧桐裸枝探进院子（11-28 批注「去掉树叶（树叶太夸张了）保留树枝」，不再有夏天树荫）；柳树垂枝遮住西北墙角（据 11-27 批注）；院外只留这一棵柳树，环境靠土地/麦田贴图交代（11-28 批注）</td></tr>
+          <tr><td>可选</td><td>猪圈、鸡窝、玉米串、二八大杠、门帘、室内里屋</td><td><span class="prio p2">P2</span></td><td>按你的记忆清单增减</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-head"><div class="num">4</div><div><h2>体验设计</h2><p>从门口进院，四机位 + 四时段 + 第一人称漫游</p></div></div>
+      <h3>4.1 进入路径</h3>
+      <div class="flow">
+        <div>加载<br><span class="small">程序化生成，秒开</span></div><span>→</span>
+        <div>西侧胡同<br><span class="small">朝东看大门与院墙</span></div><span>→</span>
+        <div>穿过门屋<br><span class="small">迎门墙挡住直望</span></div><span>→</span>
+        <div>北转过道<br><span class="small">绕过迎门墙进院</span></div><span>→</span>
+        <div>院心 / 檐下<br><span class="small">正房五间全景</span></div>
+      </div>
+      <p>首屏默认落在“门口”机位：站在院门外的西侧胡同里，视线高度 1.7 m，朝东正对大门与院墙。推门穿过门洞式的门屋（内侧全开），出来正对南屋西墙即迎门墙，墙前 1 m 是花池；去浴室和茅房则从南屋东侧隔墙中间的宽门洞进入夹道，浴室门与走道西口都开向这里；需先向北，沿西屋东墙与花池之间的过道绕行，再穿过西屋与正房之间 2.8 m 的缝隙进到院子正中——这条“进门—挡—转”的动线正是这座院子的性格。页面左侧竖排（磨砂半透明，据 11-28 批注「把菜单都放到左侧半透明」）提供时段、四个机位与「自动巡游 / 漫游」开关；M1 的镜头是<strong>轨道式</strong>（可拖拽、可缩放，限定了俯仰角与距离，避免穿墙）。2026-11-28 已加入<strong>第一人称漫游</strong>（见 4.4）：从胡同口以 1.62 m 视高走进大门，沿“进门—挡—转”的动线一直走到正房室内；轨道机位保留，两种视角随时切换。</p>
+
+      <h3>4.2 机位</h3>
+      <div class="grid2">
+        <div class="card"><h4>门口 · 默认</h4><p>院门外西侧胡同，视高 1.7 m，朝东看大门、院墙与西屋南端，能看到院内正房的屋顶。</p></div>
+        <div class="card"><h4>院心</h4><p>院子中北部（迎门墙以北），回望北面，检查五间开间、三窗两门、石基与门口台阶。</p></div>
+        <div class="card"><h4>檐下</h4><p>贴近正房檐下偏东，沿檐口看过去，能看到瓦垄、檐口、窗棂与台基。</p></div>
+        <div class="card"><h4>鸟瞰</h4><p>西南上方约 14 m（从大门一侧俯看），同时交代西墙大门、迎门墙转折与东侧东屋—浴室—茅房的排列，南屋屋顶穿出的梧桐也能看见。</p></div>
+      </div>
+
+      <h3>4.3 时间与氛围</h3>
+      <table>
+        <thead><tr><th>时段</th><th>光照</th><th>氛围要点</th></tr></thead>
+        <tbody>
+          <tr><td>清晨</td><td>低角度东侧暖光，薄雾</td><td>院墙有长影，远处地头发灰，像刚开门扫地的时候</td></tr>
+          <tr><td>晌午</td><td>高角度中性光，硬阴影</td><td>瓦面最亮，院地发白，蝉鸣（可选声音）</td></tr>
+          <tr><td>黄昏</td><td>低角度西侧金光，天空淡蓝（2026-11-29 起全天时段统一淡蓝天穹 + 少量云，据批注「把天空改成淡蓝色，有点云彩」）</td><td>窗户透暖光，屋顶瓦色最深，记忆里最常出现的时刻</td></tr>
+          <tr><td>夜晚</td><td>月光 + 屋内暖灯</td><td>窗纸/玻璃发黄，院内只剩轮廓，偶有星点</td></tr>
+        </tbody>
+      </table>
+      <p class="small">声音默认关闭，M2 可加入蝉鸣、鸡叫与远处狗吠；素材需你提供或选用可商用音源，避免版权问题。</p>
+
+      <h3>4.4 第一人称漫游（2026-11-28）</h3>
+      <table>
+        <thead><tr><th>项</th><th>做法</th></tr></thead>
+        <tbody>
+          <tr><td>入口</td><td>出生在院门外西侧胡同、大门正前方，视高 1.62 m 面朝东；点 HUD「漫游」进入，再点「退出漫游」或切换机位退出</td></tr>
+          <tr><td>操作</td><td>桌面：WASD / 方向键移动、Shift 快走、单击画面锁定指针后移动鼠标看四周、Esc 解锁、E 坐下 / 起身；触屏：左下摇杆移动，拖动画面转视角，点底部「坐下」提示</td></tr>
+          <tr><td>碰撞</td><td>院墙、正房墙体与隔墙、配房、南屋、迎门墙、花池和院内道具按 AABB 阻挡，玩家半径 0.24 m，分轴解算可贴墙滑动；门洞留缺口（大门 1.8、正房门 1.12、南屋隔墙门洞 1.15、西屋 / 东屋门洞）；浴室与茅房的门是关着的，不开放进入</td></tr>
+          <tr><td>脚下高度</td><td>院地 0、正房台基 0.25、室内砖地 0.28、门口两级台阶 0.18 / 0.25、西屋/东屋室内地面与门槛 0.4（一层石基，据 11-28 批注）；视高指数平滑，上下台阶不跳</td></tr>
+          <tr><td>开门</td><td>正房两樘墨绿钢门在漫游时靠近 2.6 m 自动向内打开、走远自动关上（门扇绕铰链旋转，亮子与门框不动）；西墙大门双扇锈铁门靠近 1.75 m 自动向门屋内推开、走远关上；轨道机位下都保持关闭</td></tr>
+          <tr><td>坐点</td><td>西侧堂屋 4 个坐点：沙发（座面中心 −5.4, −9.2，朝南）、两把扶手椅（−2.33, −8.11 与 −2.33, −7.36，朝西）、八仙桌北侧椅子（−3.965, −9.35，朝南）；东侧堂屋 4 个坐点（据 11-28 批注「东堂屋的沙发和床添加坐下」）：北墙三人沙发（3.72, −9.3，朝南）、西侧单人沙发（2.26, −8.3，朝东）、东侧单人沙发（5.11, −8.24，朝西）、双人床床尾（6.45, −7.85，朝南）。走到座前空地 0.7 m 内出现「坐在沙发 / 扶手椅 / 椅子 / 床上」提示，按 E 或点提示坐下：镜头平滑滑到座面正上方、降到坐姿视高 1.2 m（相对室内地面），只可转头；再按 E 或点「起身」，人先滑回座前空地再交还走动控制，避免卡进家具碰撞盒（据 11-28 批注「给沙发和椅子添加坐点，先做西堂屋」）。东堂屋三张沙发与茶几之间只隔 0.1–0.4 m、站不下人，起身落点统一放在家具南侧空地（北沙发 3.72, −7.6；西/东沙发 2.26, −7.2 与 5.11, −7.2；床 6.45, −7.1）；西侧八仙桌旁那把椅子被桌子和门洞旁扶手椅夹住、人走不进去，暂不设</td></tr>
+          <tr><td>暂缺</td><td>跳跃与俯身、其余房间家具与可交互物件（西侧堂屋的床、大衣橱、电视柜已按 11-28 实拍细化，东侧堂屋仍为基础家具、后续细化；中间堂屋待做）；浴室 / 茅房暂只可外观</td></tr>
+          <tr><td>联机同游（2026-11-29）</td><td>点 HUD「邀请同游」生成 <code>?visit=房间号</code> 链接并复制，家人打开同一链接即可在漫游中互相看见：对方渲染为棉袄色小人 + 头顶名字牌（CanvasTexture 面片随镜头转向），位置 130 ms 节流广播、插值平滑；配好 <code>NEXT_PUBLIC_SUPABASE_URL</code> / <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> 时走 Supabase Realtime（presence 管进出、broadcast 报位置，跨设备），未配置时降级 BroadcastChannel 同一浏览器多标签互通；URL 可加 <code>&name=名字</code> 指定名字</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="tech">
+      <div class="section-head"><div class="num">5</div><div><h2>技术方案</h2><p>Next.js 承载页面，R3F 声明式搭场景</p></div></div>
+      <h3>5.1 选型</h3>
+      <table>
+        <thead><tr><th>层</th><th>选择</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>框架</td><td>Next.js（App Router）+ TypeScript</td><td>你要的是“能分享的网页”；Next 自带路由、静态优化、Vercel 部署与图片优化，后续加“关于/照片墙”页面也顺</td></tr>
+          <tr><td>3D</td><td>three.js + @react-three/fiber + @react-three/drei</td><td>声明式组件化，房子、屋顶、道具各自成组件；drei 提供 OrbitControls、Stars，天空为自研渐变 + fbm 云 ShaderMaterial（SkyDome.tsx），少写胶水代码</td></tr>
+          <tr><td>样式</td><td>原生 CSS（globals.css）</td><td>界面很小，不需要 Tailwind 或组件库；保持依赖精简</td></tr>
+          <tr><td>状态</td><td>React useState（页面级）</td><td>只有“时段 / 机位 / 自动巡游 / 漫游”四个状态，无需状态库</td></tr>
+          <tr><td>部署</td><td>Vercel</td><td>与你的现有项目一致；也可 `next build` 后静态托管到任意对象存储</td></tr>
+        </tbody>
+      </table>
+      <p><strong>为什么不用纯 three.js：</strong>纯 three 需要手写场景图、加载器、控制器、销毁逻辑，房子一多就难维护；R3F 把 three 对象映射成 React 组件，尺寸与材质都用 props 表达，后续按“墙段/窗/瓦垄/道具”拆组件更自然。<strong>为什么不用 Blender 建模导出 GLB：</strong>M1 阶段参数化代码更灵活——改开间宽度、院子尺寸只需改变量；照片材质也能直接按槽位替换。若后期细节过多，可把静态道具导出 GLB 混用。</p>
+
+      <h3>5.2 渲染架构</h3>
+      <div class="flow">
+        <div>页面 UI<br><span class="small">标题 / 机位 / 时段 / 漫游</span></div><span>→</span>
+        <div>Canvas<br><span class="small">R3F 渲染器</span></div><span>→</span>
+        <div>场景组件<br><span class="small">房 / 院 / 道具</span></div><span>→</span>
+        <div>参数与材质<br><span class="small">dimensions / materials</span></div>
+      </div>
+      <ul>
+        <li><strong>SSR 边界：</strong>页面外壳由 Next 渲染；<code>Canvas</code> 通过 <code>dynamic(..., { ssr:false })</code> 只在浏览器挂载，避免服务端碰 <code>window</code>。</li>
+        <li><strong>状态流：</strong><code>app/page.tsx</code> 持有 <code>time</code> / <code>view</code> / <code>tour</code> / <code>walk</code>，同时传给 3D 场景与 HTML 界面，保证按钮与光照一致。</li>
+        <li><strong>镜头：</strong><code>OrbitControls</code> 限定 <code>maxPolarAngle</code>、距离与目标点；切换机位时用阻尼插值飞到目标，不瞬移；机位高度钳在院内地面之上（最低约 0.4 m），<strong>不允许从地下往上看</strong>（据 11-28 批注）。</li>
+        <li><strong>漫游：</strong>漫游时卸载 <code>OrbitControls</code>，由 <code>WalkControls</code> 接管相机；键盘与触屏摇杆写同一组输入，碰撞盒和脚下高度集中在 <code>lib/walk.ts</code>，从 <code>dimensions.ts</code> 推导，改尺寸时自动跟着变。</li>
+        <li><strong>阴影：</strong>只有太阳方向光投射阴影，阴影贴图 2048（移动端 1024），其余全部关闭。</li>
+      </ul>
+
+      <h3 id="model">5.3 参数化建模</h3>
+      <ul>
+        <li><strong>尺寸集中：</strong><code>lib/dimensions.ts</code> 定义院落、正房、大门间、配房的全部参数；组件只读参数，不写魔法数字。</li>
+        <li><strong>不用 CSG 挖洞：</strong>门窗洞口通过“墙段拆分”实现——每个开间拆成左右墙垛、窗下墙、窗上过梁四块盒子，避免布尔运算的破面与依赖。</li>
+        <li><strong>山墙：</strong>用 <code>Shape</code> + <code>ExtrudeGeometry</code> 生成三角形硬山墙，厚度与正墙一致。</li>
+        <li><strong>瓦垄：</strong>两坡各一条 <code>InstancedMesh</code>，每 0.30 m 一道通长瓦垄，共约 110 个实例；水平瓦楞交给纹理，兼顾近看细节与面数。</li>
+        <li><strong>共享：</strong>几何体与材质按“尺寸+材质”缓存复用；道具（晾衣绳、花池）抽成独立组件，M2 可随意增删。</li>
+        <li><strong>命名：</strong>所有组件与尺寸使用真实构件名（台基、檐口、屋脊、迎门墙、墀头），方便你和家人对着改。</li>
+      </ul>
+
+      <h3 id="material">5.4 材质管线</h3>
+      <div class="flow">
+        <div>程序化 Canvas 纹理<br><span class="small">砖 / 瓦 / 木 / 水泥 / 土</span></div><span>→</span>
+        <div>manifest.json<br><span class="small">槽位 → 照片文件</span></div><span>→</span>
+        <div>运行时替换 map<br><span class="small">几何不动</span></div><span>→</span>
+        <div>无缝化 / 调色 / 做旧<br><span class="small">人工处理</span></div>
+      </div>
+      <ul>
+        <li><strong>占位阶段：</strong>用 Canvas 2D 生成可平铺纹理（红砖、青砖、屋面瓦、木纹、水泥、泥土、树皮），设置 <code>RepeatWrapping</code> 与各向异性过滤，按世界尺寸（约 1.5–2 m 一个循环）平铺。</li>
+        <li><strong>替换阶段：</strong>照片放进 <code>public/textures/</code>，在 <code>manifest.json</code> 里登记槽位；页面加载后读取清单并替换对应材质的 <code>map</code>，无需改组件代码。</li>
+        <li><strong>色彩管理：</strong>贴图统一 <code>SRGBColorSpace</code>；渲染器使用 ACES Filmic 色调映射，避免正午过曝、黄昏偏灰。</li>
+        <li><strong>压缩：</strong>单张控制在 1024–2048 px、WebP 质量 80 左右；12 张总量目标 ≤ 6 MB，首屏只加载院墙与屋面等近景必需的 4–6 张，其余按需。</li>
+      </ul>
+
+      <h3 id="perf">5.5 性能预算</h3>
+      <table>
+        <thead><tr><th>指标</th><th>目标</th><th>手段</th></tr></thead>
+        <tbody>
+          <tr><td>首屏 JS（gzip）</td><td>≤ 900 KB</td><td>three + fiber + drei 按需引入；不引入后处理与物理引擎</td></tr>
+          <tr><td>纹理总量</td><td>≤ 6 MB</td><td>WebP、1024–2048 px、按需加载</td></tr>
+          <tr><td>三角形</td><td>≤ 200 k</td><td>瓦垄实例化、树冠低模、远景简化</td></tr>
+          <tr><td>Draw calls</td><td>≤ 120</td><td>材质与几何缓存复用，道具合并</td></tr>
+          <tr><td>帧率</td><td>桌面 60 fps / 中端手机 ≥ 30 fps</td><td>dpr 限制 1.75（手机 1.5）、阴影按设备降级</td></tr>
+          <tr><td>首屏可交互</td><td>≤ 2.5 s（4G）</td><td>程序化场景无模型下载；UI 先出现，Canvas 后挂载</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="capture">
+      <div class="section-head"><div class="num">6</div><div><h2>材质采集指南</h2><p>手机就能拍，关键是“正、匀、够大”</p></div></div>
+      <p>你说后续提供房屋照片，最理想的是<strong>每个材质槽位拍一张“平铺素材”</strong>，而不是随手一张风景照。素材照不需要好看，需要的是：镜头正对表面、光线均匀、覆盖至少 2×2 米、没有人和杂物遮挡。我会把素材处理成可无缝平铺的贴图。</p>
+
+      <h3>6.1 拍摄要点</h3>
+      <div class="grid2">
+        <div class="card"><h4>角度</h4><p>镜头与墙面/地面保持垂直，尽量正对；不要仰拍或斜拍，否则透视无法完全校正。屋瓦可从梯子上俯拍整坡，再补一张单垄特写。</p></div>
+        <div class="card"><h4>光线</h4><p>优先阴天或清晨/傍晚的散射光；晴天拍摄时让阳光斜照，避免正午硬阴影。不要开闪光灯，不要用美颜和滤镜。</p></div>
+        <div class="card"><h4>范围</h4><p>每张至少覆盖 2×2 m，砖墙要拍到完整的砖缝循环；门窗要整扇拍全，包含门框与窗台；地面拍到 2×2 m 的砖/水泥。</p></div>
+        <div class="card"><h4>设备</h4><p>手机主摄即可，关掉超广角与数码变焦；拍前擦镜头；分辨率开到最高（≥ 3000 px 长边）。同一部位可连拍 3 张，选最清晰的一张。</p></div>
+      </div>
+      <div class="note warn"><strong>不要做的事：</strong>不要加滤镜、不要用全景模式、不要隔着玻璃拍、不要在照片上写日期水印；如果墙上有对联、门牌、家人照片，拍摄时避开或后期告诉我需要虚化的位置。</div>
+
+      <h3 id="slots">6.2 材质槽位清单（12 个）</h3>
+      <p class="small" style="margin-top:0">槽位 key 与代码 <code>lib/materials.ts</code> 中的材质名一一对应，manifest 里写 key 即可替换，未登记的槽位继续用程序化材质。</p>
+      <table>
+        <thead><tr><th>编号</th><th>槽位 key</th><th>部位</th><th>拍摄建议</th><th>适用面</th></tr></thead>
+        <tbody>
+          <tr><td>M01</td><td><code>brickRed</code></td><td>红砖清水墙</td><td>正对墙面 2×2 m，含 6–8 皮砖与勾缝，顺光</td><td>正房、西屋、东屋、南屋、院墙、门垛</td></tr>
+          <tr><td>M02</td><td><code>rubble</code> / <code>soldier</code></td><td>毛石墙基 / 乱石基础 + 顶上一皮竖砖</td><td>蹲拍墙根 1.5 m 高，含石缝、石面风化与上沿一皮竖砖（立砖、砖面残旧泛碱）</td><td>院墙下段（总高约 0.9 m：石层 0.775 + 竖砖 0.125）、西屋/南屋石基、东屋一层毛石 0.35 + 竖砖 0.125；迎门墙无石基</td></tr>
+          <tr><td>M03</td><td><code>roofTile</code></td><td>屋面瓦</td><td>俯拍一整坡 + 一张单垄特写；避免反光</td><td>正房屋面、配房与大门小顶</td></tr>
+          <tr><td>M04</td><td><code>concrete / yardCement</code></td><td>水泥：压顶 / 抹面 / 院内地面</td><td>平视拍压顶侧面，再俯拍一块 2×2 m 水泥地</td><td>墙顶压顶、台基抹面、浴室与茅房墙面、院内水泥地（含补块与裂缝）</td></tr>
+          <tr><td>M05</td><td><code>woodDoor</code></td><td>正房钢门 / 西屋钢门</td><td>整扇门正面拍全，含玻璃格栅、裙板与门槛</td><td>正房第 2/4 间钢门、西屋朝院钢门</td></tr>
+          <tr><td>M06</td><td><code>woodWindow</code></td><td>窗框 / 窗棂</td><td>关窗状态正面拍，含玻璃反光与窗台</td><td>正房三扇窗、配房窗</td></tr>
+          <tr><td>M07</td><td><code>yardGround</code></td><td>院外土路</td><td>俯拍 2×2 m 土面</td><td>西侧胡同、南侧夹道</td></tr>
+          <tr><td>M08</td><td><code>pathBrick</code></td><td>砖铺地面</td><td>俯拍一块，含砖的排列方向</td><td>浴室前走道（门房地面已改为土）</td></tr>
+          <tr><td>M09</td><td><code>field</code></td><td>院外土地 / 麦田</td><td>站在地头或西侧胡同平拍，含土色与作物</td><td>院外环境、胡同地面</td></tr>
+          <tr><td>M10</td><td><code>stone</code></td><td>台阶石 / 窗台石 / 门槛</td><td>平视或俯拍，含风化与边角</td><td>台阶、窗台、门槛</td></tr>
+          <tr><td>M13</td><td><code>rustIron</code></td><td>锈蚀铁门</td><td>整扇门正面拍全，含锈斑、横撑与边梃；门常开，可拍贴墙状态</td><td>西墙大门</td></tr>
+          <tr><td>M11</td><td><code>bark</code></td><td>树皮（石榴树）</td><td>近距离竖拍树干，纹理清晰（梧桐已改 <code>#6b5b48</code> 平色、柳树本就平色）</td><td>院外西北角柳树 / 石榴树</td></tr>
+          <tr><td>M12</td><td><code>plaster</code></td><td>抹灰面 / 室内墙</td><td>里屋墙面正对 2×2 m</td><td>里屋墙面</td></tr>
+        </tbody>
+      </table>
+      <p class="small">额外可选：<code>metal</code>（水井铁件，现用纯色）、<code>glass</code>（窗玻璃，现用半透明）。拍之前不用管命名，发给我原始照片即可，我来对应槽位并生成 manifest。11-28 室内新增的程序化材质 <code>floorTile</code>（两侧堂屋地板砖）、<code>woodPolish</code>（扶手椅木框）、<code>floralVinyl</code>（扶手椅花布面）、<code>fanPlastic</code>（立式风扇塑料壳）、<code>woodTable</code>（八仙桌与桌旁椅子旧漆木面）、<code>tablecloth</code>（八仙桌绿白格塑料桌布），以及 11-28 东堂屋新增的 <code>whiteLacquer</code>（白漆橱门/床架）、<code>pinkPanel</code>（大衣橱褪色粉柜板）、<code>bedPrint</code>（婚床印花床单）、<code>redMat</code>（红旗毯）、<code>photoSea</code>/<code>photoFlower</code>（两幅婚纱照）、<code>chrome</code>（镀铬拉手/桌腿箍）、<code>skirting</code>（深枣红瓷砖踢脚线）、<code>glassClear</code>（茶几透明玻璃），以及 11-28 东堂屋沙发/床/壁画新增的 <code>sofaLeaf</code>（沙发棕叶印花布）、<code>sofaStripe</code>（沙发细条纹布）、<code>redDotQuilt</code>（红底白点被面）、<code>babyPoster</code>（娃娃壁画），以及 11-28 东堂屋沙发改浅色外框新增的 <code>sofaShell</code>（浅米灰粗布），以及 11-28 西堂屋细化的 <code>pineWood</code>（橙红松木）、<code>greenFloral</code>（绿底粉花布）、<code>mirrorGlass</code>（穿衣镜）、<code>pinkQuilt</code>/<code>pinkSkirt</code>（床罩/床裙）、<code>pillowStripeA</code>/<code>pillowStripeB</code>（条子布枕巾）、<code>crtPlastic</code>/<code>crtScreen</code>（老彩电）、<code>cabinetTop</code>（电视柜台面）、<code>coffeeCloth</code>（茶几花布桌布）、<code>ivoryFabric</code>（东堂屋浅色沙发布），以及 11-28 东屋厨房新增的 <code>wingBrickFloor</code>（土黄色旧砖地面）、<code>stoveCement</code>（灶头水泥抹面）、<code>soot</code>（灶后墙烟熏，透明贴片），以及 11-28 里间屋新增的 <code>plaidBlue</code>（蓝白格床单）、<code>blueCloth</code>（北墙浅蓝白花布），以及 11-28 南屋棚下新增的 <code>dogFur</code>（黄狗毛色，短笔触毛流）、<code>fishnet</code>（灰白旧渔网，alpha 镂空，据 11-28 批注由红改灰）、<code>straw</code>（秸秆/草捆），以及 11-28 里间屋做旧新增的 <code>plasterAged</code>（旧白灰墙）、<code>sootHeavy</code>（水缸角旧炉子的浓烟灰，透明贴片）暂未开槽，等实拍到位再补编号与 manifest。</p>
+
+      <h3>6.3 命名与接入</h3>
+      <p>建议文件名：<code>m01-brick-red.jpg</code> … <code>m12-plaster.jpg</code>，统一放进 <code>public/textures/</code>。项目读取 <code>public/textures/manifest.json</code>，未登记的槽位继续使用程序化材质：</p>
+      <pre><code>{
+  "brickRed": "m01-brick-red.webp",
+  "rubble": "m02-rubble.webp",
+  "roofTile": "m03-roof-tile.webp",
+  "woodDoor": "m05-door-wood.webp",
+  "woodWindow": "m06-window-wood.webp",
+  "yardGround": "m07-yard-ground.webp"
+}</code></pre>
+      <p class="small">清单只写文件名（相对 <code>public/textures/</code>），不写域名；部署到任何环境都不用改。</p>
+    </section>
+
+    <section class="section" id="milestones">
+      <div class="section-head"><div class="num">7</div><div><h2>里程碑与排期</h2><p>业余时间推进，按“能看 → 能走 → 像家”递进</p></div></div>
+      <table>
+        <thead><tr><th>阶段</th><th>内容</th><th>产出</th><th>预估</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td><strong>M0 方案</strong></td><td>尺寸假设、体验、技术选型、材质采集清单</td><td>本文件</td><td>0.5 天</td><td><span class="tag green">已完成</span></td></tr>
+          <tr><td><strong>M1 骨架</strong></td><td>Next 工程、正房五间、院墙门屋影壁、配房、道具、四机位、四时段、程序化材质</td><td>可运行网页 + 占位场景</td><td>2–3 天</td><td><span class="tag green">已搭（旧布局）</span></td></tr>
+          <tr><td><strong>M1.5 布局返工</strong></td><td>按本版：18×19 院、正房 18×5.0、屋内三间与三窗两门、大门为西屋南端一间（与西屋同体）、正对南屋西墙（迎门墙本身，一墙两用）+ 1 m 花池、西屋/东屋与正房留 2.8 m、南屋、东屋（整间、无隔断）、浴室、茅房、南屋东侧隔墙（居中开宽门洞）与夹道、梧桐（南屋穿顶），机位同步调整</td><td>与布局图一致的骨架</td><td>1–2 天</td><td><span class="tag amber">待动手</span></td></tr>
+          <tr><td><strong>M2 漫游</strong></td><td>第一人称/触屏摇杆、碰撞边界、里屋门口视角、声音开关、道具增补</td><td>可走动的院子</td><td>约 1 周</td><td><span class="tag green">漫游已做（11-28）</span></td></tr>
+          <tr><td><strong>M3 真材质</strong></td><td>照片修整为无缝贴图、替换 12 槽位、调色做旧、按实测修正尺寸与位置</td><td>“像我家”的版本</td><td>3–5 天（等照片）</td><td><span class="tag amber">等素材</span></td></tr>
+          <tr><td><strong>M4 发布</strong></td><td>Vercel 部署、域名/二维码、移动端压测、分享卡片、可选导出视频/明信片</td><td>可分享链接</td><td>2–3 天</td><td><span class="tag gray">待定</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><strong>节奏调整：</strong>现有场景是按 v0.1 的默认布局（22×26 院、正南开一门）搭的骨架，方位与配房都需要按本版返工（M1.5），返工完再拍材质。这样照片拍回来时，门窗数量、大门朝向、配房位置都已经对了，避免返工两遍。</div>
+    </section>
+
+    <section class="section" id="acceptance">
+      <div class="section-head"><div class="num">8</div><div><h2>验收标准</h2><p>看得像、跑得动、改得动</p></div></div>
+      <table>
+        <thead><tr><th>维度</th><th>标准</th></tr></thead>
+        <tbody>
+          <tr><td>形制</td><td>五间开间、三窗两门、台基、双坡瓦顶、前后出檐、硬山墙齐全；从“院心”机位一眼能说出这是五间瓦房</td></tr>
+          <tr><td>空间</td><td>18×19 m 院；西墙大门朝西，进门迎门墙挡视线，北转过道进院；正房屋内三间；西屋、东屋（整间、无隔断）、浴室、茅房、南屋位置与布局图一致，南屋东侧隔墙带宽门洞、浴室前夹道闭合，梧桐就位（南屋穿顶）；院墙闭合，无穿帮缺口</td></tr>
+          <tr><td>光影</td><td>四个时段切换无跳变；黄昏与夜晚窗户透暖光；阴影方向与太阳方位一致</td></tr>
+          <tr><td>材质</td><td>未提供照片时，占位材质不“塑料”（据 11-27 批注「像是新房，把外墙纹理做旧」：红砖加熏黑/泛碱砖、雨渍竖痕、后补水泥，毛石墙基加深、返潮，整体乘算蒙灰压旧）；<strong>色调按实拍校准、不可过重</strong>（据 11-27 批注「墙面材质颜色太重」：砖底 #976c58→#b39082 提亮去艳、灰缝发白、深色烟渍/雨痕减半、蒙灰调浅，竖砖层同调）；提供照片后，12 槽位可独立替换，接缝无明显重复</td></tr>
+          <tr><td>漫游</td><td>从胡同口能一路走进正房室内：大门、西屋门洞、南屋隔墙门洞、正房两门都可通过；墙体、花池、三轮车、拖拉机头与煤堆不能穿过，贴墙可滑动；台基、台阶、东西屋室内地面（0.4）与门槛的脚下高度平顺；靠近正房钢门自动打开、走近大门自动推开；触屏摇杆可用</td></tr>
+          <tr><td>性能</td><td>桌面 60 fps；iPhone 12 级别手机 ≥ 30 fps；首屏 ≤ 2.5 s；无控制台报错</td></tr>
+          <tr><td>兼容</td><td>Chrome / Safari / Edge 最新两个大版本；手机竖屏可操作；无 WebGL 时给出降级提示</td></tr>
+          <tr><td>可维护</td><td>改开间宽度、院子尺寸、门窗位置只需改 <code>dimensions.ts</code>；新增道具不改主场景代码</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="risks">
+      <div class="section-head"><div class="num">9</div><div><h2>风险与对策</h2><p>最怕的不是技术，是“不像”</p></div></div>
+      <table>
+        <thead><tr><th>风险</th><th>影响</th><th>对策</th></tr></thead>
+        <tbody>
+          <tr><td>尺寸 / 布局记错</td><td>骨架不对，后面材质再好也“不像”</td><td>布局草图已按实际重绘（v1.2，含 5.0 m 进深、屋内三间、2.8 m 配房间距、迎门墙＝南屋西墙、大门为西屋一间且内侧全开、东西配房等长、浴室与茅房之间走道、南屋东侧隔墙开宽门洞通夹道、梧桐的位置——缝隙西头那棵已去掉，只留南屋穿顶一棵）；剩余不确定项集中在高度与配房进深，M1.5 返工前用卷尺量 3–4 个关键尺寸即可锁定</td></tr>
+          <tr><td>照片透视强、光线不匀</td><td>贴图接缝明显、颜色发灰</td><td>按 6.1 拍摄指南补拍；后期做透视校正、无缝化与统一白平衡，必要时从照片里“取一块”重建</td></tr>
+          <tr><td>手机性能不足</td><td>发热、掉帧、加载慢</td><td>dpr 限制、阴影降级、纹理按需加载、远景简化；必要时提供“低配模式”</td></tr>
+          <tr><td>过度写实失去记忆感</td><td>像样板间，不像老家</td><td>保留暖色调、轻微做旧与不完美（锈蚀的铁门、磨损的门槛）；不追求全新</td></tr>
+          <tr><td>隐私</td><td>公开后暴露住址</td><td>默认私有链接；公开版本隐去门牌、村名与家人照片；分享前二次确认</td></tr>
+          <tr><td>素材版权</td><td>声音/贴图来源不明</td><td>声音只用你提供的或可商用素材；真实照片仅用于本项目</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="questions">
+      <div class="section-head"><div class="num">10</div><div><h2>需要你确认</h2><p>布局已按图更新，下面 9 个问题锁定细节</p></div></div>
+      <ol>
+        <li><strong>开间与两个门口：</strong>五间是否等宽 3.6 m？第 2、4 间的两个门口分别通向哪里——是前后套间、两户人家，还是其中一个是杂屋门？图上正房中间那两条白色竖线是什么？</li>
+        <li><strong>正房高度与屋顶：</strong>檐口离地大概多高？屋脊多高？红瓦、水泥瓦还是小青瓦？有没有前廊、雨搭或外挑的水泥檐板？</li>
+        <li><strong>大门与胡同：</strong>大门已是西屋南端一间、内侧全开（已确认）——门洞能过多宽的车（三轮/面包）？这间地面是否铺砖？门外朝西的胡同多宽、土路还是水泥路？</li>
+        <li><strong>西屋：</strong>北段屋身储物还是住人、共几间？大门是西屋南端一间已确认；屋面是单坡朝院还是双坡？有没有锅台、炕？</li>
+        <li><strong>东侧排列：</strong>厨房与杂物间是否合为一间？（已按批注「东屋内部没有墙」改为整间，待现场复核）浴室 2.2 + 走道 0.9 + 茅房 1.4 合计 4.5 m、与南屋同长已按批注调整——浴室实际多少、门是不是朝西？走道是有顶还是露天？男女厕各一个蹲位吗？</li>
+        <li><strong>南屋与迎门墙：</strong>“迎门墙就是南屋的一面墙”已确认——同一道墙，不再向北出头，南屋西墙全长即是迎门墙；大门已改为西屋南端一间、正对这道墙。还需确认：南屋做什么用（厨房/储藏/住人）、进深已按批注加到 4.5 m（与大门间同长，实际多少）、墙高（估 2.6 m）？</li>
+        <li><strong>南屋东侧隔墙与夹道：</strong>南屋东北角到浴室西墙之间有一道带宽门洞的隔墙（已确认，门洞 1.15 m 宽、不装门扇）——墙高估 2.2 m，实际多高？浴室门宽约 0.8 m 为估算，实际多宽？浴室前的夹道是否露天、地面铺砖吗？</li>
+        <li><strong>院内物件：</strong>南屋穿出屋顶的梧桐已记下（正房—西屋缝隙西头那棵已按批注去掉）——是大叶泡桐还是别的“梧桐”？南屋那棵树干多粗、在屋顶什么位置开的洞？除晾衣绳、花池外，院子里还有哪些必须保留的东西（鸡窝、猪圈、葡萄架、石墩、迎门墙上的福字）？分别在哪？</li>
+        <li><strong>年代与发布：</strong>按哪一年的样子还原（影响门窗、春联、墙面新旧）？浴室、茅房这类后加建筑要不要做？公开分享时门牌和村名要不要隐去？</li>
+      </ol>
+      <div class="note ok"><strong>现在就可以做：</strong>先对着第 3 节的平面图核对布局对不对（房间位置、大门朝向、门窗顺序）；有不对的地方直接说，我在 M1.5 返工时代码里一起改。</div>
+    </section>
+
+    <section class="section" id="appendix">
+      <div class="section-head"><div class="num">A</div><div><h2>附录</h2><p>尺寸速查、目录结构、manifest 示例</p></div></div>
+      <h3>A.1 尺寸速查</h3>
+      <table>
+        <thead><tr><th>参数</th><th>值</th><th>代码位置</th></tr></thead>
+        <tbody>
+          <tr><td>院落宽 / 深 / 墙高</td><td>18 / 18 / 2.2 m</td><td><code>lib/dimensions.ts → YARD</code></td></tr>
+          <tr><td>正房开间 / 间数 / 进深</td><td>3.6 m / 5 / 5.0 m</td><td><code>HOUSE.bayWidth / bays / depth</code></td></tr>
+          <tr><td>台基 / 檐高 / 脊高 / 出檐</td><td>0.25 / 3.35 / 5.4 / 0.6 m（台基 0.25 ＝石基一层，据「两个台阶的高度与一层石头的高度一致」；檐脊按 11-27 批注砖墙加高 30 cm，石基 0.9 m 不变；后三项待实测）</td><td><code>HOUSE.platform / eave / ridge / overhang</code></td></tr>
+          <tr><td>窗：宽 / 高 / 窗台</td><td>1.46 / 1.5 / 1.2 m（第 1/3/5 间）</td><td><code>HOUSE.window</code></td></tr>
+          <tr><td>门：宽 / 高 / 门型</td><td>1.12 / 2.45 m（第 2/4 间，门顶与窗顶同高 2.7 m）；上三格亮子（约 0.48 m 高）+ 下一对门，西屋朝院门同款 1.0 × 2.0 m（据 11-27 批注「上方三个格，下面一对门」）</td><td><code>HOUSE.door</code></td></tr>
+          <tr><td>砖层高（一皮）</td><td>约 0.06 m：实拍砖墙 36 行 ≈ 2.15 m（正是加高 30 cm 前的砖墙高），窗下石基到窗台 0.3 m 正好 5 皮；贴图 2 m 见方取 8 列 × 33 行（砖长 0.25 m、皮高 0.0606 m），正屋正面 / 侧面 / 山墙同一比例（据 11-27 实拍批注「这是 36 行砖」「这里有 5 层砖」）</td><td><code>lib/materials.ts → bricks(8, 33)</code></td></tr>
+          <tr><td>大门（西屋南端一间）</td><td>朝西，洞宽 1.8 m × 高 2.1 m，与南屋同长 4.5 m</td><td><code>GATE</code></td></tr>
+          <tr><td>迎门墙</td><td>即南屋西墙：长 4.5 / 平顶高 2.86 / 厚 0.5 m；无石基、砖砌到地；北端砖垛略厚、整面砖墙无壁龛（据 11-27 批注）</td><td><code>SCREEN</code></td></tr>
+          <tr><td>花池</td><td>1.0 × 4.3 m（南屋西墙前）</td><td><code>FLOWER_BED</code></td></tr>
+          <tr><td>配房与正房间距</td><td>2.8 m（西屋、东屋）</td><td><code>WING_GAP</code></td></tr>
+          <tr><td>西屋（北段）/ 南屋</td><td>4.0×6.7 / 3.6×4.5 m</td><td><code>WEST_WING / SOUTH_ROOM</code></td></tr>
+          <tr><td>大门间（西屋南端）</td><td>4.0 × 4.5 m</td><td><code>GATE_ROOM</code></td></tr>
+          <tr><td>东屋 / 浴室 / 茅房</td><td>3.6×6.7 / 3.6×2.2 / 3.6×1.4 m</td><td><code>EAST_WING / BATHROOM / TOILET</code></td></tr>
+          <tr><td>南屋东侧隔墙（开宽门洞）</td><td>长约 3.5 m；门洞宽 1.15 m（无门扇）、中心 x=3.15 偏西贴南屋；高 2.2 m（估）；北面与南屋北墙齐平（z=4.5，北立面直墙无凹口，据 11-27 批注）</td><td><code>PARTITION</code></td></tr>
+          <tr><td>梧桐 ×1</td><td>南屋屋内 1 棵（树冠穿出屋面）；按 11-27 批注「这棵树要高一些」抬高（树干 2.6 m、分叉 2.2 m，整树约 6.5 m）；按 11-28 批注「梧桐树太粗了，把树的粗度减少一半」把主干半径减半（0.14 m × 场景缩放 1.45 ≈ 0.2 m，胸径约 0.41 m，侧枝同步减半）；精确胸径待实测；11-28 批注「去掉树叶（树叶太夸张了）保留树枝」：叶团全去，补一层细枝，主干—侧枝—细枝共三级裸枝；11-28 批注「这个树太黑了。树皮颜色跟后面的柳树一致」：树皮由深色 bark 贴图改为与柳树相同的 <code>#6b5b48</code> 平色</td><td><code>TREES</code></td></tr>
+          <tr><td>柳树 ×1</td><td>院外西北角（石磙东北方约 3 m、正房后墙外约 3 m）1 棵；整树约 7 m，高出屋脊 5.4 m；主干 4.0 m 分五股，树冠为下垂细枝，叶簇已去（11-28 批注「去掉树叶（树叶太夸张了）保留树枝」）；外沿垂枝挂点各补一根细枝连回最近枝梢（据 11-27 批注）</td><td><code>TREES.willow</code></td></tr>
+          <tr><td>南屋棚下杂物</td><td>可走范围 x −1.36…2.31 × z 4.5…8.76；板车车身约 1.5×1.0 m、车辕伸出棚口约 0.6 m（据 11-28 批注横放）、大黄狗约 1.2×0.7 m、渔网堆约 1.2×1.2 m、竹筐约 0.4×0.5 m（外轮廓均计入碰撞）</td><td><code>SOUTH_SHED</code></td></tr>
+          <tr><td>石榴树 ×2</td><td>正房—东屋空隙、正房东窗下 1 棵（树心 x 6.02、z −4.3，据 11-28 批注两次往西共移 70 cm）；约 2.0 m，细干四枝 + 枝梢一圈细枝、几颗红石榴（红果带短果柄）；顶梢约到窗高一半（窗台 1.2 + 0.75），据 11-28 批注「这里有个石榴树，差不多到窗户一半的高度」；西侧另 1 棵在正房—西屋空隙、正房西窗前（树心 x −6.02、z −4.15，与东侧关于窗户对称、距正房墙面约 0.8 m，据 11-28 批注「北屋和西屋之间的空隙有个石榴树」，红圈落点按截图反投影核对）；11-28 批注「去掉树叶（树叶太夸张了）保留树枝」：两棵石榴均去掉叶簇，补枝梢细枝、红果保留</td><td><code>TREES.pomegranate / pomegranateWest</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>A.2 目录结构（M1）</h3>
+      <pre><code>laojia/
+├─ app/
+│  ├─ layout.tsx          # 根布局、字体与元信息
+│  ├─ page.tsx            # 页面状态：时段 / 机位 / 巡游 / 漫游
+│  └─ globals.css         # 全屏布局与界面样式
+├─ components/
+│  ├─ Stage.tsx           # Canvas、色调映射、场景装配
+│  ├─ Hud.tsx             # 标题、机位、时段、漫游开关、说明面板
+│  └─ scene/
+│     ├─ House.tsx        # 正房：台基、墙段、门窗
+│     ├─ Interior.tsx     # 正房室内：白灰墙、白吊顶、西侧堂屋家具
+│     ├─ Roof.tsx         # 双坡瓦顶、瓦垄、屋脊、檐口
+│     ├─ Courtyard.tsx    # 院墙、大门、迎门墙、配房
+│     ├─ Props.tsx        # 晾衣绳、花池、院内梧桐
+│     ├─ Lights.tsx       # 四时段光照
+│     ├─ SkyDome.tsx      # 淡蓝渐变天穹 + fbm 云（ShaderMaterial）
+│     ├─ WalkControls.tsx # 第一人称移动、碰撞与视角
+│     └─ CameraRig.tsx    # 四机位与阻尼飞行
+├─ lib/
+│  ├─ dimensions.ts       # 所有尺寸参数
+│  ├─ walk.ts             # 漫游碰撞盒、脚下高度、出生点
+│  ├─ visit.ts            # 联机同游：房间、广播、在线状态
+│  ├─ materials.ts        # 程序化纹理 + manifest 替换
+│  └─ presets.ts          # 时段光照参数
+└─ public/textures/
+   ├─ manifest.json       # 真实材质槽位映射
+   └─ (照片放这里)</code></pre>
+
+      <h3>A.3 材质 manifest 示例</h3>
+      <pre><code>{
+  "brickRed": "m01-brick-red.webp",
+  "rubble": "m02-rubble.webp",
+  "roofTile": "m03-roof-tile.webp",
+  "concrete": "m04-concrete.webp",
+  "woodDoor": "m05-door-wood.webp",
+  "woodWindow": "m06-window-wood.webp",
+  "yardGround": "m07-yard-ground.webp",
+  "pathBrick": "m08-path-brick.webp",
+  "field": "m09-field.webp",
+  "stone": "m10-stone.webp",
+  "bark": "m11-bark.webp",
+  "plaster": "m12-plaster.webp"
+}</code></pre>
+      <p class="small">清单可以只写已提供的那几项；缺失槽位自动回退到程序化材质，不会报错。key 与 <code>lib/materials.ts</code> 的 <code>MatKey</code> 一致。</p>
+    </section>
+
+    <div class="footer">老家 · 鲁西北五间大瓦房三维复原 · 方案 v1.2（按平面批注修订）· 2026-11-27<br>院落 18×19 m、正房 18×5.0 m（屋内三间）、配房距正房 2.8 m、迎门墙＝南屋西墙（一墙两用）、大门＝西屋最南一间（与南屋同长 4.5 m、内侧全开）、东屋与西屋等长、浴室＋走道＋茅房与南屋等长、茅房分男女厕、南屋东侧隔墙居中开宽门洞无门扇、梧桐（南屋穿顶）已确认；高度与配房进深待实测后再定稿。11-28 正房室内刷白灰墙、吊白顶，西、东两侧堂屋基础家具就位（东堂屋门口不设橱柜，改在西南角放搪瓷脸盆架）；正房南立面西、东两间的窗各向中间挪 0.4 m（西窗 −6.80、东窗 +6.80）；两侧堂屋均铺 0.5 m 玫瑰粉地板砖、西间门洞旁椅子按实拍改为木扶手椅（花布面），白墙与家具细节后续按批注细化。</div>
+  </main>
+</div>
+</body>
+</html>
