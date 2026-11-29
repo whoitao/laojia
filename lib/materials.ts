@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { isCoarsePointer } from "./device";
 
 export type MatKey =
   | "brickRed"
@@ -3080,7 +3081,8 @@ function makeTexture(key: MatKey): THREE.Texture {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.anisotropy = 4;
+  // 移动端降级：各向异性过滤 4 → 2
+  tex.anisotropy = isCoarsePointer() ? 2 : 4;
   return tex;
 }
 
@@ -3099,7 +3101,7 @@ function fishnetAlphaTexture() {
     fishnetAlphaTex = new THREE.CanvasTexture(fishnetCanvas(256, "alpha"));
     fishnetAlphaTex.wrapS = THREE.RepeatWrapping;
     fishnetAlphaTex.wrapT = THREE.RepeatWrapping;
-    fishnetAlphaTex.anisotropy = 4;
+    fishnetAlphaTex.anisotropy = isCoarsePointer() ? 2 : 4;
   }
   return fishnetAlphaTex;
 }
@@ -3176,7 +3178,7 @@ export async function applyUserTextures() {
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
-          tex.anisotropy = 4;
+          tex.anisotropy = isCoarsePointer() ? 2 : 4;
           for (const m of variants.get(key as MatKey) ?? []) {
             const t = tex.clone();
             t.needsUpdate = true;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { visitPeers, type Peer } from "@/lib/visit";
 
@@ -137,6 +137,14 @@ function Visitor({ peer }: { peer: Peer }) {
 
 export default function VisitAvatars() {
   const peers = useSyncExternalStore(visitPeers.subscribe, visitPeers.get, visitPeers.get);
+  const gl = useThree((s) => s.gl);
+  // 访客在动就要持续重渲阴影（配合 autoUpdate=false）；离开时再补一次清掉残影
+  useFrame(() => {
+    if (peers.length) gl.shadowMap.needsUpdate = true;
+  });
+  useEffect(() => {
+    gl.shadowMap.needsUpdate = true;
+  }, [gl, peers.length]);
   return (
     <>
       {peers.map((p) => (

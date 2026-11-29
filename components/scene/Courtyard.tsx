@@ -94,10 +94,13 @@ function Gate() {
   const leafR = useRef<THREE.Group>(null);
   const openAmt = useRef(0);
   const camera = useThree((s) => s.camera);
+  const gl = useThree((s) => s.gl);
   useFrame((_, dt) => {
     const dist = Math.hypot(camera.position.x - doorX, camera.position.z - zc);
     const target = dist < 1.75 ? 1 : 0;
+    const prev = openAmt.current;
     openAmt.current += (target - openAmt.current) * (1 - Math.exp(-Math.min(dt, 0.05) * 6));
+    if (Math.abs(openAmt.current - prev) > 0.0005) gl.shadowMap.needsUpdate = true;
     const a = openAmt.current * openAngle;
     if (leafL.current) leafL.current.rotation.y = a;
     if (leafR.current) leafR.current.rotation.y = -a;

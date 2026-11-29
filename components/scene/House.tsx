@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   HOUSE,
@@ -232,6 +233,11 @@ function BackWindow({ x, glow }: { x: number; glow: number }) {
 }
 
 export default function House({ glow, walk = false }: { glow: number; walk?: boolean }) {
+  const gl = useThree((s) => s.gl);
+  // 室内显隐变化时补一次阴影重渲（配合 Stage 的按需阴影）
+  useEffect(() => {
+    gl.shadowMap.needsUpdate = true;
+  }, [gl, walk]);
   const gableGeo = useMemo(() => {
     // 山墙上沿用屋面坡（含出檐）走：两条斜边必须与瓦底同坡，
     // 否则墙顶低于瓦底、山墙尾部露出三角天空（据 11-27 批注「砖墙与房屋之间有空隙」）；
@@ -489,18 +495,22 @@ export default function House({ glow, walk = false }: { glow: number; walk?: boo
         />
       ))}
 
-      <Interior glow={glow} />
-      <InteriorWalls />
-      {HOUSE.interiorWalls.map((x) => (
-        <mesh
-          key={`part-cap-${x}`}
-          geometry={partitionCap.geo}
-          position={[x, HOUSE.eave, HOUSE_CENTER_Z]}
-          material={mat("brickRed", partitionCap.rx, partitionCap.ry)}
-          castShadow
-          receiveShadow
-        />
-      ))}
+      {/* 室内 600+ 个 mesh 只在漫游时渲染：轨道机位下钢门保持关闭且带暗背板、
+          窗后是暖光片，从外面看不到室内（2026-11-29 性能盘点 P1） */}
+      <group visible={walk}>
+        <Interior glow={glow} />
+        <InteriorWalls />
+        {HOUSE.interiorWalls.map((x) => (
+          <mesh
+            key={`part-cap-${x}`}
+            geometry={partitionCap.geo}
+            position={[x, HOUSE.eave, HOUSE_CENTER_Z]}
+            material={mat("brickRed", partitionCap.rx, partitionCap.ry)}
+            castShadow
+            receiveShadow
+          />
+        ))}
+      </group>
 
       {/* 屋内吊灯（据 11-28 批注「西屋和北屋，都用灯点亮」）：中间、东两间各一盏，
           从屋脊下的圆座垂黑皮线，灯泡和点光源随晨昏亮灭；原假内腔黑盒已删。

@@ -70,6 +70,7 @@ export function SteelDoor({
   const backing = useRef<THREE.Mesh>(null);
   const openAmt = useRef(0);
   const camera = useThree((s) => s.camera);
+  const gl = useThree((s) => s.gl);
   const worldPos = useRef(new THREE.Vector3());
 
   useFrame((_, dt) => {
@@ -79,7 +80,9 @@ export function SteelDoor({
       const dist = Math.hypot(camera.position.x - worldPos.current.x, camera.position.z - worldPos.current.z);
       target = dist < 2.6 ? 1 : 0;
     }
+    const prev = openAmt.current;
     openAmt.current += (target - openAmt.current) * (1 - Math.exp(-Math.min(dt, 0.05) * 6));
+    if (Math.abs(openAmt.current - prev) > 0.0005) gl.shadowMap.needsUpdate = true;
     const angle = openAmt.current * 1.5;
     if (leftLeaf.current) leftLeaf.current.rotation.y = angle;
     if (rightLeaf.current) rightLeaf.current.rotation.y = -angle;
