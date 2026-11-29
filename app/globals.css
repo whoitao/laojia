@@ -94,7 +94,7 @@ body {
 .brand {
   position: absolute;
   top: 22px;
-  left: 22px;
+  right: 22px;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -128,7 +128,7 @@ body {
 .about-toggle {
   position: absolute;
   bottom: 16px;
-  left: 18px;
+  right: 18px;
   z-index: 12;
   width: 112px;
   padding: 9px 10px;
@@ -160,7 +160,7 @@ body {
 .about {
   position: absolute;
   bottom: 16px;
-  left: 18px;
+  right: 18px;
   z-index: 20;
   width: 340px;
   max-height: calc(100vh - 150px);
@@ -264,10 +264,10 @@ body {
   color: #3b2a19;
 }
 
-/* 据 11-28 批注「把菜单都放到左侧半透明」：底部工具条改为左侧竖排、磨砂半透明 */
+/* 据 11-29 批注「把菜单都放到右侧」：竖排工具条改到右侧、磨砂半透明 */
 .dock {
   position: absolute;
-  left: 18px;
+  right: 18px;
   top: 50%;
   z-index: 12;
   display: flex;
@@ -503,7 +503,7 @@ body {
 
 .hint {
   position: absolute;
-  right: 24px;
+  left: 24px;
   bottom: 26px;
   z-index: 11;
   font-size: 11px;
@@ -516,7 +516,7 @@ body {
 @media (max-width: 720px) {
   .brand {
     top: 14px;
-    left: 12px;
+    right: 12px;
     padding: 7px;
   }
 
@@ -526,7 +526,7 @@ body {
   }
 
   .about-toggle {
-    top: 14px;
+    top: 72px;
     right: 12px;
     bottom: auto;
     left: auto;
@@ -545,7 +545,7 @@ body {
   }
 
   .dock {
-    left: 10px;
+    right: 10px;
     top: 50%;
     width: 112px;
     max-height: calc(100vh - 20px);
