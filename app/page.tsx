@@ -13,7 +13,7 @@ const Stage = dynamic(() => import("@/components/Stage"), {
 export default function Home() {
   const [time, setTime] = useState<TimeKey>("dusk");
   const [view, setView] = useState<ViewKey>("gate");
-  const [tour, setTour] = useState(false);
+  const [tour, setTour] = useState(true);
   const [walk, setWalk] = useState(false);
   const [about, setAbout] = useState(false);
 
