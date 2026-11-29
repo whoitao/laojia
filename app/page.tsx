@@ -30,10 +30,6 @@ export default function Home() {
 
       <header className="brand">
         <span className="seal">老家</span>
-        <div>
-          <h1>五间大瓦房</h1>
-          <p>山东德州 · 鲁西北的院子</p>
-        </div>
       </header>
 
       <Hud

@@ -136,15 +136,6 @@ export default function Hud({ time, view, tour, walk, about, onTime, onView, onT
               <dd>东南角 · 门洞 3.2 m</dd>
             </div>
           </dl>
-          <h3>现在的状态</h3>
-          <p>
-            尺寸是“像老家”的默认起稿值，墙、瓦、木门、地面等 12 个材质槽位目前由程序生成，用来先看骨架和光影。
-          </p>
-          <h3>下一步</h3>
-          <p>
-            拍回实地照片后，放进 <code>public/textures/</code> 并更新 <code>manifest.json</code>，就能在不改模型的前提下换成真实的砖、瓦和木门。
-          </p>
-          <p className="about-note">完整方案与拍摄清单见 docs/laojia-prd.html。</p>
         </aside>
       )}
 
