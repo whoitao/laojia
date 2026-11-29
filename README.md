@@ -2,6 +2,8 @@
 
 「老家」是一个可漫游的 3D 北方四合院，按真实院落实测尺寸逐间还原：五间大瓦房、东西配房、南屋、门楼、迎门墙，一直到灶头、八仙桌、大衣柜和屋檐下的石磙。打开网页就能从胡同走进大门，绕过迎门墙，穿过堂屋，在老屋的椅子上坐一会儿。
 
+**在线访问：<https://laojia.whoitao.top/>**
+
 ## 特征
 
 - **多个视角**：外观与内部自由参观——门口、院心、檐下、鸟瞰四个机位一键切换，也可切第一人称走进正房室内（门洞、台阶、碰撞都通）。
@@ -19,8 +21,8 @@
 ![大门](docs/cover.png)
 ![院心](docs/cover2.png)
 ![黄昏](docs/cover3.png)
-![堂屋](docs/inner1.png)
-![里间屋](docs/inner2.png)
+![东堂屋](docs/inner1.png)
+![西堂屋](docs/inner2.png)
 
 完整方案见 [docs/laojia-prd.html](docs/laojia-prd.html)。
 
